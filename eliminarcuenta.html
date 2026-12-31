@@ -1,0 +1,50 @@
+<!-- Pega todo este bloque justo antes de </body> en tu página -->
+<style>
+#eliminarcuenta{display:none;position:relative;z-index:1;width:100%;max-width:36rem;margin-bottom:40px}
+#eliminarcuenta:target{display:block}
+body:has(#eliminarcuenta:target) main{display:none}
+#eliminarcuenta picture img{width:min(220px,55vw)}
+#eliminarcuenta h1{font-size:clamp(2.2rem,8vw,3.5rem)}
+#eliminarcuenta h2{font-size:1.3rem;font-weight:800;margin:40px 0 12px}
+#eliminarcuenta ol,#eliminarcuenta ul{text-align:left;padding-left:1.4em;color:var(--soft);font-weight:500;line-height:1.6}
+#eliminarcuenta li{margin-bottom:8px}
+#eliminarcuenta li::marker{color:var(--mint);font-weight:800}
+#eliminarcuenta a{color:var(--ink);font-weight:800}
+#eliminarcuenta .boton{display:inline-block;margin:32px 0;padding:14px 28px;border-radius:999px;background:var(--mint);color:#04241f;text-decoration:none}
+#eliminarcuenta a:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+</style>
+
+<section id="eliminarcuenta" aria-labelledby="titulo-eliminar">
+  <h1 id="titulo-eliminar">Eliminar cuenta</h1>
+  <svg class="line" viewBox="0 0 180 18" aria-hidden="true"><path d="M5 13Q90 1 175 10"/></svg>
+  <p>Puedes pedir que eliminemos tu cuenta de Family Neat y los datos asociados a ella.</p>
+
+  <h2>Cómo solicitarlo</h2>
+  <ol>
+    <li>Escríbenos desde el correo con el que te registraste en Family Neat.</li>
+    <li>Usa el asunto «Eliminar mi cuenta».</li>
+    <li>Confirma la solicitud cuando te respondamos.</li>
+  </ol>
+
+  <!-- Cambia soporte@tudominio.com por tu correo real -->
+  <a class="boton" href="mailto:soporte@tudominio.com?subject=Eliminar%20mi%20cuenta">Solicitar por correo</a>
+  <p>Si el botón no abre tu correo, escribe a soporte@tudominio.com.</p>
+
+  <!-- Revisa que estas listas y el plazo coincidan con lo que hace tu app -->
+  <h2>Qué se elimina</h2>
+  <ul>
+    <li>Tu perfil: nombre, correo y foto.</li>
+    <li>Tus tareas y tu actividad en la app.</li>
+  </ul>
+
+  <h2>Plazo y datos conservados</h2>
+  <p>Eliminaremos tus datos en un máximo de 30 días. Solo conservaremos los que la ley nos obligue a guardar, y durante el tiempo que exija.</p>
+
+  <p style="margin-top:32px"><a href="#">Volver al inicio</a></p>
+</section>
+
+<script>
+// Reutiliza el logo de la portada
+const logo = document.querySelector('main picture');
+if (logo) document.getElementById('eliminarcuenta').prepend(logo.cloneNode(true));
+</script>
