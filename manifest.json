@@ -1,0 +1,11 @@
+{
+  "name": "Family Neat",
+  "short_name": "Family Neat",
+  "description": "Organiza las tareas del hogar en familia y enseña a los hijos a gestionar su paga.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FFFFFF",
+  "theme_color": "#00C9A7",
+  "lang": "es",
+  "icons": [{ "src": "logo1.png", "sizes": "any", "type": "image/png", "purpose": "any" }]
+}

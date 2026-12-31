@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu cuenta | Family Neat</title>
+<link rel="icon" type="image/png" href="logo1.png">
+<style>
+  *{ box-sizing:border-box; margin:0; }
+  body{ font-family:system-ui,sans-serif; background:#E9FAF6; color:#17332E; min-height:100vh; display:grid; place-items:center; padding:20px; }
+  main{ background:#fff; width:100%; max-width:400px; border-radius:28px; padding:32px 26px; text-align:center; }
+  img{ width:96px; margin:0 auto 16px; display:block; }
+  h1{ font-size:1.45rem; margin-bottom:10px; }
+  p{ line-height:1.5; }
+  form{ margin-top:20px; text-align:left; }
+  label{ display:block; font-weight:600; margin-bottom:6px; }
+  input{ width:100%; padding:14px; font-size:1rem; border:2px solid #CDEBE4; border-radius:14px; margin-bottom:14px; }
+  input:focus-visible, button:focus-visible{ outline:3px solid #FF9F1C; outline-offset:2px; }
+  button{ width:100%; padding:15px; border:0; border-radius:999px; background:#00C9A7; color:#fff; font-size:1.05rem; font-weight:700; cursor:pointer; }
+  [hidden]{ display:none; }
+  #error{ color:#C62828; margin-top:12px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="logo1.png" alt="Family Neat">
+  <h1 id="titulo">Un momento…</h1>
+  <p id="texto">Estamos comprobando tu enlace.</p>
+  <form id="form" hidden>
+    <label for="nueva">Contraseña nueva</label>
+    <input type="password" id="nueva" minlength="6" autocomplete="new-password" required>
+    <label for="repetir">Repite la contraseña</label>
+    <input type="password" id="repetir" minlength="6" autocomplete="new-password" required>
+    <button type="submit">Guardar contraseña</button>
+  </form>
+  <p id="error" role="alert"></p>
+</main>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+  firebase.initializeApp(window.FIREBASE_CONFIG);
+  const auth = firebase.auth();
+  const params = new URLSearchParams(location.search);
+  const modo = params.get('mode');
+  const codigo = params.get('oobCode');
+  const $ = (id) => document.getElementById(id);
+  const mostrar = (titulo, texto) => { $('titulo').textContent = titulo; $('texto').textContent = texto; };
+  const caducado = () => mostrar('Este enlace ya no sirve', 'Ha caducado o ya se ha usado. Pide un correo nuevo desde la app.');
+
+  async function iniciar() {
+    if (modo === 'resetPassword') {
+      const email = await auth.verifyPasswordResetCode(codigo);
+      mostrar('Crea tu contraseña nueva', email);
+      $('form').hidden = false;
+    } else if (modo === 'verifyEmail' || modo === 'verifyAndChangeEmail') {
+      await auth.applyActionCode(codigo);
+      mostrar('Correo verificado', 'Vuelve a Family Neat para continuar.');
+    } else if (modo === 'recoverEmail') {
+      await auth.applyActionCode(codigo);
+      mostrar('Email recuperado', 'Te recomendamos cambiar también tu contraseña.');
+    } else caducado();
+  }
+
+  $('form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if ($('nueva').value !== $('repetir').value) { $('error').textContent = 'Las contraseñas no coinciden.'; return; }
+    $('error').textContent = '';
+    try {
+      await auth.confirmPasswordReset(codigo, $('nueva').value);
+      $('form').hidden = true;
+      mostrar('Contraseña guardada', 'Vuelve a Family Neat y escribe tu contraseña nueva para activarla.');
+    } catch (error) {
+      if (error.code === 'auth/weak-password') $('error').textContent = 'Usa una contraseña más segura.';
+      else if (/action-code/.test(error.code)) { $('form').hidden = true; caducado(); }
+      else $('error').textContent = 'No se pudo guardar. Revisa tu conexión e inténtalo otra vez.';
+    }
+  });
+
+  iniciar().catch(caducado);
+</script>
+</body>
+</html>

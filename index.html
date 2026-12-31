@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Family Neat — Organiza tu casa en equipo</title>
+    <meta name="description" content="Family Neat es una aplicación móvil que organiza las tareas del hogar por estancias y enseña a los hijos a gestionar su paga con transparencia.">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#00C9A7">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" type="image/png" href="logo1.png">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="logo1.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+    <link rel="stylesheet" href="styles.css?v=34">
+</head>
+<body>
+
+<!-- Pantalla de carga mientras se conecta con Firebase -->
+<div id="pantalla-cargando">
+    <div class="spinner" aria-hidden="true"></div>
+    <p>Conectando con Family Neat...</p>
+</div>
+
+<div class="app-shell" id="app">
+
+    <!-- ==================== 1. PANTALLA INICIO / BIENVENIDA ==================== -->
+    <section id="pantalla-inicio" class="pantalla" data-screen>
+        <div class="pantalla-contenido">
+            <img src="logo1.png" alt="Family Neat" class="logo-inicio">
+            <h1>Bienvenido a Family Neat</h1>
+            <p>La organización de las tareas comienza ahora.</p>
+
+            <div class="contenedor-botones">
+                <button class="btn btn-primary" id="button-register-children" type="button" data-ir="pantalla-registro-hijo">Soy Hijo/a</button>
+                <button class="btn btn-secondary" id="button-register-parents" type="button" data-ir="pantalla-registro-adulto">Soy Padre/Madre</button>
+            </div>
+
+            <div class="pie-login">
+                <span>¿Usted ya está registrado?</span>
+                <a href="#pantalla-login-perfiles">Inicie sesión aquí</a>
+            </div>
+
+            <nav class="enlaces-legales" aria-label="Información legal">
+                <a href="#pantalla-privacidad">Política de Privacidad</a>
+                <span aria-hidden="true">·</span>
+                <a href="#pantalla-terminos">Términos y Condiciones</a>
+            </nav>
+        </div>
+    </section>
+
+    <!-- ==================== 2. CREAR PERFIL ADULTO ==================== -->
+    <section id="pantalla-registro-adulto" class="pantalla" data-screen>
+        <div class="pantalla-contenido">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+            <span class="eyebrow">Padre / Madre</span>
+            <h1>Crear perfil de Adulto</h1>
+            <p>¡Completa el formulario para que comience la gestión de tu hogar!</p>
+
+            <form id="form-registro-adulto" novalidate>
+                <fieldset>
+                    <legend class="visually-hidden">Crear perfil de Adulto</legend>
+
+                    <div class="campo-form">
+                        <label for="name-adult">Nombre</label>
+                        <input type="text" id="name-adult" name="name-adult" placeholder="Escribe tu nombre aquí." required>
+                        <p class="mensaje-error">Escribe tu nombre para continuar.</p>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="email-adult">Email</label>
+                        <input type="email" name="email" id="email-adult" placeholder="Escribe tu email aquí." required>
+                        <p class="mensaje-error">Introduce un email válido.</p>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="password-adult">Contraseña</label>
+                        <div class="input-con-ojo">
+                            <input type="password" name="password" id="password-adult" placeholder="Escribe tu contraseña aquí." minlength="8" autocomplete="new-password" required>
+                            <button type="button" class="btn-mostrar-pass" data-objetivo="password-adult" aria-label="Mostrar contraseña">👁️</button>
+                        </div>
+                        <p class="mensaje-error">Mínimo 8 caracteres.</p>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="password-adult-confirm">Repite la contraseña</label>
+                        <div class="input-con-ojo">
+                            <input type="password" id="password-adult-confirm" placeholder="Repite tu contraseña." minlength="8" autocomplete="new-password" required>
+                            <button type="button" class="btn-mostrar-pass" data-objetivo="password-adult-confirm" aria-label="Mostrar contraseña">👁️</button>
+                        </div>
+                        <p class="mensaje-error">Las contraseñas no coinciden.</p>
+                    </div>
+
+                    <div class="campo-form campo-aceptacion">
+                        <label class="check-legal" for="acepta-legal-adulto">
+                            <input type="checkbox" id="acepta-legal-adulto" name="acepta-legal-adulto" required>
+                            <span>He leído y acepto la <a href="#pantalla-privacidad">Política de Privacidad</a> y los <a href="#pantalla-terminos">Términos y Condiciones</a>. Declaro ser mayor de edad y, si añado menores, poseer su patria potestad o tutela legal.</span>
+                        </label>
+                        <p class="mensaje-error">Debes aceptar para poder registrarte.</p>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">Registrarse</button>
+                </fieldset>
+            </form>
+        </div>
+    </section>
+
+     <!-- ==================== 2B. FOTO/LOGO ADULTO ==================== -->
+    <section id="pantalla-logo-adulto" class="pantalla" data-screen>
+        <div class="pantalla-contenido sin-nav">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+            <span class="eyebrow">Último paso</span>
+            <h1>Añade tu foto o logo</h1>
+            <p>Puedes subir una foto tuya o el logo de tu familia. Es opcional, podrás cambiarlo más adelante.</p>
+
+            <div class="selector-logo-adulto selector-logo-adulto-pantalla">
+                <span class="avatar avatar-logo-adulto-grande" id="avatar-preview-adulto" aria-hidden="true" style="background:#00C9A7">?</span>
+                <div class="opciones-cargar-foto">
+                    <label class="btn btn-secondary" for="input-logo-adulto-camara" id="btn-camara-logo-adulto">📸 Hacer foto</label>
+                    <label class="btn btn-secondary" for="input-logo-adulto" id="btn-cargar-logo-adulto">🖼️ Subir foto</label>
+                </div>
+            </div>
+            <input type="file" id="input-logo-adulto-camara" accept="image/*" capture="user" class="visually-hidden">
+            <input type="file" id="input-logo-adulto" accept="image/*" class="visually-hidden">
+
+            <div class="contenedor-botones">
+                <button class="btn btn-primary" type="button" id="btn-continuar-logo-adulto">Continuar</button>
+                <button class="btn btn-ghost" type="button" id="btn-omitir-logo-adulto">Omitir por ahora</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== 3. CREAR PERFIL HIJO ==================== -->
+    <section id="pantalla-registro-hijo" class="pantalla" data-screen>
+        <div class="pantalla-contenido">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+            <span class="eyebrow">Hijo / Hija</span>
+            <h1>👦 Crea tu perfil</h1>
+            <p style="margin-bottom: 20px;">¡Completa el formulario para empezar a conseguir puntos!</p>
+
+            <form id="form-registro-hijo" novalidate>
+                <fieldset>
+                    <legend class="visually-hidden">Crear perfil de Hijo/a</legend>
+
+                    <div class="campo-form">
+                        <label for="nombre-hijo">¿Cuál es tu nombre?</label>
+                        <input type="text" name="nombre" id="nombre-hijo" placeholder="Ej. Diego" required>
+                        <p class="mensaje-error">Escribe tu nombre para continuar.</p>
+                    </div>
+
+                    <div class="campo-form">
+                        <label for="pin-nino">Tu PIN secreto</label>
+                        <div class="input-con-ojo">
+                            <input type="password" id="pin-nino" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" required>
+                            <button type="button" class="btn-mostrar-pass" data-objetivo="pin-nino" aria-label="Mostrar PIN">👁️</button>
+                        </div>
+                        <p class="mensaje-error">El PIN debe tener 4 números.</p>
+                    </div>
+
+
+                    <div class="campo-form">
+                        <label for="family-code-hijo">Código de familia</label>
+                        <div class="input-prefix-container">
+                            <span class="prefix">NEAT-</span>
+                            <input type="text" id="family-code-hijo" placeholder="123456" maxlength="6" inputmode="numeric" required>
+                        </div>
+                    </div>
+                    
+                    <div class="campo-form campo-aceptacion">
+                        <label class="check-legal" for="acepta-legal-hijo">
+                            <input type="checkbox" id="acepta-legal-hijo" name="acepta-legal-hijo" required>
+                            <span>Mis padres o tutores saben que voy a usar Family Neat y han leído la <a href="#pantalla-privacidad">Política de Privacidad</a> y los <a href="#pantalla-terminos">Términos y Condiciones</a>.</span>
+                        </label>
+                        <p class="mensaje-error">Pide permiso a tus padres o tutores para continuar.</p>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit" style="margin-top:18px;">Continuar</button>
+                </fieldset>
+            </form>
+        </div>
+    </section>
+
+    <!-- ==================== 3B. ELEGIR AVATAR (HIJO) ==================== -->
+    <section id="pantalla-elegir-avatar" class="pantalla" data-screen>
+        <div class="pantalla-contenido sin-nav">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+            <span class="eyebrow">Último paso</span>
+            <h1>Elige tu avatar</h1>
+            <p>¿Cuál te representa mejor? Puedes cambiarlo más adelante.</p>
+            <div class="selector-avatar-animal selector-avatar-grande" id="selector-avatar-hijo">
+                <button type="button" class="opcion-avatar-animal seleccionado" data-emoji="🐶" aria-label="Perro">🐶</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🐱" aria-label="Gato">🐱</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🐰" aria-label="Conejo">🐰</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🦊" aria-label="Zorro">🦊</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🐼" aria-label="Panda">🐼</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🐨" aria-label="Koala">🐨</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🦁" aria-label="León">🦁</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🐸" aria-label="Rana">🐸</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🐵" aria-label="Mono">🐵</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🐧" aria-label="Pingüino">🐧</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🐯" aria-label="Tigre">🐯</button>
+                <button type="button" class="opcion-avatar-animal" data-emoji="🦄" aria-label="Unicornio">🦄</button>
+            </div>
+            <button class="btn btn-primary" type="button" id="btn-crear-perfil-hijo" style="margin-top:10px;">¡Crear mi perfil!</button>
+        </div>
+    </section>
+
+    <!-- ==================== 4. VERIFICACIÓN DE CORREO (ENLACE) ==================== -->
+    <section id="pantalla-verificacion-email" class="pantalla" data-screen>
+        <div class="pantalla-contenido sin-nav">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+            <div class="logo" style="justify-content:center; margin-bottom:8px;"><img src="logo1.png" class="logo-marca" alt=""> Family Neat</div>
+            <h1 style="margin-top: 15px;">Verifica tu correo</h1>
+            <p>Hemos enviado un enlace de verificación a <strong id="texto-email-verificacion">tu email</strong>. Ábrelo y pulsa el enlace para continuar.</p>
+            <div class="contenedor-botones">
+                <button class="btn btn-primary" type="button" id="btn-comprobar-verificacion">Ya lo he verificado</button>
+                <button class="btn btn-secondary" type="button" id="btn-reenviar-verificacion">Reenviar correo</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. SELECCIÓN CREAR O UNIRSE A FAMILIA ==================== -->
+    <section id="pantalla-opcion-familia" class="pantalla" data-screen>
+        <div class="pantalla-contenido sin-nav">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+            <span class="eyebrow">Último paso</span>
+            <h1>Elige una opción</h1>
+            <p>¿Vas a organizar una casa nueva o ya tienes un código de familia?</p>
+
+            <div class="contenedor-botones">
+                <button class="btn btn-primary" id="btn-abrir-crear" type="button">Crear familia</button>
+                <button class="btn btn-secondary" id="btn-abrir-unirse" type="button">Unirse a una familia</button>
+            </div>
+        </div>
+
+        <!-- Modal: Crear familia -->
+        <dialog id="modal-crear" aria-labelledby="modal-crear-titulo">
+            <div id="vista-crear-formulario">
+                <h2 id="modal-crear-titulo">Crear una familia</h2>
+                <p>Estás a un paso de comenzar la organización en tu casa, solo queda ponerle un nombre a tu casa.</p>
+                <form id="form-crear-familia">
+                    <div class="campo-form">
+                        <label for="name-family">Nombre de la familia</label>
+                        <input type="text" name="name-family" id="name-family" placeholder="Ej. Los García" required>
+                    </div>
+                    <div class="campo-form">
+                        <label id="label-gestion-familia">¿Quieres gestionar también con dinero?</label>
+                        <p class="ayuda-gestion">Los puntos (Neats) y el ranking semanal siempre están activos.</p>
+                        <div class="opciones-gestion" id="selector-gestion-familia" role="radiogroup" aria-labelledby="label-gestion-familia">
+                            <button type="button" class="opcion-gestion activo" role="radio" aria-checked="true" data-gestion="ambos">
+                                <span class="opcion-gestion-icono" aria-hidden="true">💶⭐</span>
+                                <span class="opcion-gestion-texto"><strong>Sí, con dinero</strong><small>Todas las funciones: euros y Neats, paga, tareas extra pagadas y objetivos de ahorro.</small></span>
+                            </button>
+                            <button type="button" class="opcion-gestion" role="radio" aria-checked="false" data-gestion="puntos">
+                                <span class="opcion-gestion-icono" aria-hidden="true">⭐</span>
+                                <span class="opcion-gestion-texto"><strong>No, solo puntos</strong><small>Menos funciones que con dinero: sin paga, tareas extra pagadas ni objetivos de ahorro.</small></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-secondary" type="button" id="btn-cerrar-crear">Cerrar</button>
+                        <button class="btn btn-primary" type="submit">Crear familia</button>
+                    </div>
+                </form>
+            </div>
+            <div id="vista-crear-exito" style="display:none;">
+                <div class="dialog-header">
+                    <span class="dialog-emoji" aria-hidden="true">🎉</span>
+                    <h2 id="titulo-saludo-familia">¡Hola, familia!</h2>
+                    <p>Tu familia ya está creada. Comparte este código con el resto para que se unan.</p>
+                </div>
+                <div class="codigo-generado" id="texto-codigo-generado">NEAT-000000</div>
+                <div class="dialog-actions">
+                    <button class="btn btn-primary" type="button" id="btn-cerrar-exito-crear">Entendido</button>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- Modal: Unirse a familia -->
+        <dialog id="modal-unirse" aria-labelledby="modal-unirse-titulo">
+            <h2 id="modal-unirse-titulo">Unirse a una familia</h2>
+            <p>Introduce el código de invitación que te ha enviado el administrador de tu casa para vincular tu cuenta.</p>
+            <form id="form-unirse-familia">
+                <div class="campo-form">
+                    <label for="code-family">Código de invitación</label>
+                    <div class="input-prefix-container">
+                        <span class="prefix">NEAT-</span>
+                        <input type="text" name="code-family" id="code-family" placeholder="123456" maxlength="6" inputmode="numeric" required>
+                    </div>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" id="btn-cerrar-unirse">Cerrar</button>
+                    <button class="btn btn-primary" type="submit">Unirse</button>
+                </div>
+            </form>
+        </dialog>
+    </section>
+
+    <!-- ==================== 6. ESPERA DE APROBACIÓN (HIJO) ==================== -->
+    <section id="pantalla-espera-aprobacion" class="pantalla" data-screen>
+        <div class="pantalla-contenido sin-nav">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+            <h1 id="espera-titulo">¡Hola! 👋</h1>
+            <p id="espera-texto">Hemos enviado la solicitud de acceso. En cuanto la aprueben en su app, podrás empezar a cumplir tareas y ganar puntos.</p>
+            <ol class="pasos-espera" id="espera-pasos"></ol>
+            <span class="estado-espera"><span class="punto-latido" aria-hidden="true"></span> Esperando aprobación de tus padres...</span>
+        </div>
+    </section>
+
+    <!-- ==================== 7. SELECCIÓN DE PERFILES E INICIO DE SESIÓN ==================== -->
+    <section id="pantalla-login-perfiles" class="pantalla" data-screen>
+        <div class="pantalla-contenido sin-nav">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+                <div class="logofn">
+                    <img src="logo1.png" alt="" class="logo-login">
+                    <h1 id="titulo">Family Neat</h1>
+                </div>
+            <p id="subtitulo">Introduce el código de tu casa para ver los perfiles.</p>
+
+            <!-- PASO 1: Código NEAT- -->
+            <div id="paso-1">
+                <div class="input-prefix-container" style="margin-top:20px;">
+                    <span class="prefix">NEAT-</span>
+                    <input type="text" id="code-family-search" placeholder="123456" maxlength="6" inputmode="numeric" required>
+                </div>
+                <button class="btn btn-primary" type="button" id="btn-buscar" style="margin-top:14px;">Buscar familia</button>
+                <div class="enlaces-ayuda">
+                    <button type="button" class="enlace-recuperar" id="btn-olvide-codigo">¿No recuerdas el código NEAT?</button>
+                </div>
+            </div>
+
+            <!-- PASO 2: Cuadrados de perfiles -->
+            <div id="paso-2">
+                <div class="members-grid" id="grid-miembros"></div>
+                <button class="btn btn-secondary" type="button" id="btn-atras-paso1">Cambiar de código</button>
+            </div>
+        </div>
+
+        <!-- Modal Emergente para Autenticación -->
+        <dialog id="modal-login" aria-labelledby="modal-nombre">
+            <form id="form-autenticacion">
+                <div class="dialog-header">
+                    <span class="dialog-emoji" id="modal-emoji" aria-hidden="true">⚡</span>
+                    <h2 id="modal-nombre">Hola</h2>
+                    <p id="modal-instruccion"></p>
+                </div>
+
+                <!-- MODO HIJO: 4 Casillas PIN -->
+                <div id="modo-pin" class="pin-4-container">
+                    <input type="password" maxlength="1" class="pin-box" inputmode="numeric" aria-label="Dígito 1 del PIN">
+                    <input type="password" maxlength="1" class="pin-box" inputmode="numeric" aria-label="Dígito 2 del PIN">
+                    <input type="password" maxlength="1" class="pin-box" inputmode="numeric" aria-label="Dígito 3 del PIN">
+                    <input type="password" maxlength="1" class="pin-box" inputmode="numeric" aria-label="Dígito 4 del PIN">
+                </div>
+                <button type="button" class="btn-mostrar-pin-boxes" aria-label="Mostrar PIN">👁️ Mostrar PIN</button>
+
+                <!-- MODO PADRE/MADRE: Contraseña normal -->
+                <div id="modo-password" class="campo-form" style="display:none;">
+                    <div class="input-con-ojo">
+                        <input type="password" id="input-pass-normal" class="password-normal-input" placeholder="Tu contraseña">
+                        <button type="button" class="btn-mostrar-pass" data-objetivo="input-pass-normal" aria-label="Mostrar contraseña">👁️</button>
+                    </div>
+                </div>
+
+                <div class="enlaces-ayuda enlaces-ayuda-modal">
+                    <button type="button" class="enlace-recuperar" id="btn-olvide-secreto">¿Olvidaste tu contraseña?</button>
+                </div>
+
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" id="btn-cerrar-modal">Cancelar</button>
+                    <button class="btn btn-primary" type="submit" id="btn-entrar-modal">Entrar</button>
+                    <button class="btn btn-primary" type="button" id="btn-solicitar-acceso" style="display:none;">Solicitar acceso</button>
+                </div>
+            </form>
+        </dialog>
+    </section>
+
+    <!-- ==================== 8. DASHBOARD HIJO - TAREAS ==================== -->
+    <section id="pantalla-tareas-hijo" class="pantalla" data-screen>
+        <header>
+            <div class="header-contenido">
+                <p class="titulo-cabecera">Family Neat</p>
+                <button class="boton-ayuda" type="button" data-accion="abrir-ayuda" aria-label="Ayuda">?</button>
+                <button class="perfil-header-btn" type="button" data-accion="abrir-menu-perfil" aria-label="Abrir menú de perfil">
+                    <span class="nombre-header"></span>
+                    <span class="avatar-header" id="avatar-header-tareas" aria-hidden="true"></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="familia-banner"><span class="foto-familia-ui" aria-hidden="true">🏠</span><div><small>Tu familia</small><strong class="nombre-familia-ui">—</strong></div></div>
+
+            <div id="aviso-paga-retenida" role="status" hidden>
+                <p><strong>Tu paga está retenida debido a que no has realizado todas las tareas. Dile a tu padre o madre que aprueben tu paga.</strong></p>
+                <ul></ul>
+            </div>
+
+            <div class="cabecera-tareas-padre">
+                <h2>Tareas Pendientes</h2>
+                <button class="btn-exportar" type="button" id="btn-exportar-completadas-hijo">⬇ Descargar PDF</button>
+            </div>
+            <p class="contador-tareas">x/x</p>
+
+            <div class="tareas"></div>
+        </main>
+
+        <footer>
+            <nav>
+                <a href="#pantalla-tareas-hijo"><span class="nav-icon">📋</span>Tareas</a>
+                <a href="#pantalla-banco-hijo"><span class="nav-icon">💰</span>Mi Banco</a>
+                <a href="#pantalla-objetivos-hijo"><span class="nav-icon">🎯</span>Objetivos</a>
+            </nav>
+        </footer>
+    </section>
+
+    <!-- ==================== 9. DASHBOARD HIJO - MI BANCO ==================== -->
+    <section id="pantalla-banco-hijo" class="pantalla" data-screen>
+        <header>
+            <div class="header-contenido">
+                <p class="titulo-cabecera">Family Neat</p>
+                <button class="boton-ayuda" type="button" data-accion="abrir-ayuda" aria-label="Ayuda">?</button>
+                <button class="perfil-header-btn" type="button" data-accion="abrir-menu-perfil" aria-label="Abrir menú de perfil">
+                    <span class="nombre-header"></span>
+                    <span class="avatar-header" id="avatar-header-banco" aria-hidden="true"></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="familia-banner"><span class="foto-familia-ui" aria-hidden="true">🏠</span><div><small>Tu familia</small><strong class="nombre-familia-ui">—</strong></div></div>
+
+            <div class="resumen-saldos">
+                <div class="columna-saldo" data-saldo="dinero">
+                    <span class="etiqueta">Dinero</span>
+                    <span class="valor">V. Dinero</span>
+                </div>
+                <div class="columna-saldo" data-saldo="puntos">
+                    <span class="etiqueta">Neats</span>
+                    <span class="valor">V. Neats</span>
+                </div>
+            </div>
+
+            <button class="btn btn-secondary" type="button" id="btn-abrir-transferencia" style="margin-bottom:26px;">💸 Hacer una transferencia</button>
+
+            <h2>Últimos Movimientos</h2>
+            <ul></ul>
+
+            <h2 class="solo-puntos">Ranking Semanal</h2>
+            <p class="recompensa-semanal-aviso solo-puntos" id="texto-recompensa-hijo" style="display:none;">
+                <span aria-hidden="true">🎁</span> Recompensa de esta semana: <strong></strong>
+            </p>
+            <ol class="lista-ranking solo-puntos"></ol>
+        </main>
+
+        <footer>
+            <nav>
+                <a href="#pantalla-tareas-hijo"><span class="nav-icon">📋</span>Tareas</a>
+                <a href="#pantalla-banco-hijo"><span class="nav-icon">💰</span>Mi Banco</a>
+                <a href="#pantalla-objetivos-hijo"><span class="nav-icon">🎯</span>Objetivos</a>
+            </nav>
+        </footer>
+
+        <!-- Modal: Transferencia -->
+        <dialog id="modal-transferencia" aria-labelledby="modal-transferencia-titulo">
+            <h2 id="modal-transferencia-titulo">Hacer una transferencia</h2>
+            <p>Envía <span data-saldo="dinero">dinero o </span>puntos a otro miembro de tu familia.</p>
+            <form id="form-transferencia">
+                <div class="campo-form">
+                    <label for="destinatario-transferencia">¿A quién?</label>
+                    <select id="destinatario-transferencia" required></select>
+                </div>
+                <div class="campo-form">
+                    <label>¿Qué envías?</label>
+                    <div class="selector-tipo" id="tipo-transferencia">
+                        <button type="button" class="chip-tipo activo" data-tipo="dinero">💶 Dinero</button>
+                        <button type="button" class="chip-tipo" data-tipo="puntos">⭐ Puntos</button>
+                    </div>
+                </div>
+                <div class="campo-form">
+                    <label for="importe-transferencia">Importe</label>
+                    <input type="number" id="importe-transferencia" min="0.01" step="0.01" placeholder="0" required>
+                    <p class="mensaje-error" id="error-transferencia">No tienes suficiente saldo.</p>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" id="btn-cerrar-transferencia">Cancelar</button>
+                    <button class="btn btn-primary" type="submit">Enviar</button>
+                </div>
+            </form>
+        </dialog>
+    </section>
+
+    <!-- ==================== 10. DASHBOARD HIJO - MIS OBJETIVOS ==================== -->
+    <section id="pantalla-objetivos-hijo" class="pantalla" data-screen>
+        <header>
+            <div class="header-contenido">
+                <p class="titulo-cabecera">Family Neat</p>
+                <button class="boton-ayuda" type="button" data-accion="abrir-ayuda" aria-label="Ayuda">?</button>
+                <button class="perfil-header-btn" type="button" data-accion="abrir-menu-perfil" aria-label="Abrir menú de perfil">
+                    <span class="nombre-header"></span>
+                    <span class="avatar-header" id="avatar-header-objetivos" aria-hidden="true"></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="cabecera-objetivos">
+                <h2>Mis Objetivos</h2>
+                <span class="contador-objetivos">x/x</span>
+                <button type="button" id="btn-abrir-nuevo-objetivo">Añadir objetivo</button>
+            </div>
+
+            <div class="objetives"></div>
+        </main>
+
+        <footer>
+            <nav>
+                <a href="#pantalla-tareas-hijo"><span class="nav-icon">📋</span>Tareas</a>
+                <a href="#pantalla-banco-hijo"><span class="nav-icon">💰</span>Mi Banco</a>
+                <a href="#pantalla-objetivos-hijo"><span class="nav-icon">🎯</span>Objetivos</a>
+            </nav>
+        </footer>
+
+        <!-- Modal: Nuevo objetivo -->
+        <dialog id="modal-nuevo-objetivo" aria-labelledby="modal-nuevo-objetivo-titulo">
+            <h2 id="modal-nuevo-objetivo-titulo">Nuevo objetivo</h2>
+            <p>¿Qué quieres conseguir ahorrando?</p>
+            <form id="form-nuevo-objetivo">
+                <div class="campo-form">
+                    <label for="nombre-nuevo-objetivo">Nombre</label>
+                    <input type="text" id="nombre-nuevo-objetivo" placeholder="Ej. PlayStation 5" required>
+                </div>
+                <div class="campo-form">
+                    <label for="precio-nuevo-objetivo">Precio (€)</label>
+                    <input type="number" id="precio-nuevo-objetivo" min="0.01" step="0.01" placeholder="0" required>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" id="btn-cerrar-nuevo-objetivo">Cancelar</button>
+                    <button class="btn btn-primary" type="submit">Crear objetivo</button>
+                </div>
+            </form>
+        </dialog>
+
+                <!-- Modal: Añadir dinero a un objetivo -->
+        <dialog id="modal-aportar-objetivo" aria-labelledby="modal-aportar-objetivo-titulo">
+            <h2 id="modal-aportar-objetivo-titulo">Añadir dinero</h2>
+            <p id="subtitulo-aportar-objetivo"></p>
+            <form id="form-aportar-objetivo">
+                <div class="campo-form">
+                    <label for="importe-aportar-objetivo">Importe (€)</label>
+                    <input type="number" id="importe-aportar-objetivo" min="0.01" step="0.01" placeholder="0" required>
+                    <p class="mensaje-error" id="error-aportar-objetivo">No tienes suficiente saldo.</p>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" id="btn-cerrar-aportar-objetivo">Cancelar</button>
+                    <button class="btn btn-primary" type="submit">Añadir</button>
+                </div>
+            </form>
+        </dialog>
+    </section>
+
+    <!-- ==================== 11. DASHBOARD PADRE - INICIO ==================== -->
+    <section id="pantalla-padre-inicio" class="pantalla" data-screen>
+        <header>
+            <div class="header-contenido">
+                <p class="titulo-cabecera">Family Neat</p>
+                <button class="campana-header" type="button" data-accion="abrir-notificaciones" aria-label="Notificaciones">🔔<span class="contador-campana" hidden>0</span></button>
+                <button class="boton-ayuda" type="button" data-accion="abrir-ayuda" aria-label="Ayuda">?</button>
+                <button class="perfil-header-btn" type="button" data-accion="abrir-menu-perfil" aria-label="Abrir menú de perfil">
+                    <span class="nombre-header"></span>
+                    <span class="avatar-header" id="avatar-header-padre-inicio" aria-hidden="true"></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="familia-banner"><span class="foto-familia-ui" aria-hidden="true">🏠</span><div><small>Tu familia</small><strong class="nombre-familia-ui">—</strong></div></div>
+
+            <div class="codigo-familia-mini">
+                <div>
+                    <span class="etiqueta-codigo">Código de tu familia</span>
+                    <span class="texto-codigo" id="texto-codigo-familia">NEAT-000000</span>
+                </div>
+                <button class="btn-copiar" type="button" id="btn-copiar-codigo">Copiar</button>
+            </div>
+
+            <a href="#pantalla-padre-aprobaciones" class="banner-aviso" id="banner-aprobaciones" style="display:none;">
+                <span>👋 Tienes solicitudes de hijos por aprobar</span>
+                <span class="contador-aviso" id="contador-aprobaciones-pendientes">0</span>
+            </a>
+
+            <div class="resumen-familia-titulo">
+                <h2>Tu familia</h2>
+                <button class="button-add-kid" type="button" id="btn-abrir-anadir-hijo">
+                    Añadir Hijo
+                </button>
+            </div>
+            <div class="tarjetas-hijos" id="lista-hijos-inicio"></div>
+
+            <!-- Modal: Añadir hijo sin dispositivo móvil (lo gestionan por completo los padres) -->
+            <dialog id="modal-anadir-hijo-sin-dispositivo" aria-labelledby="modal-anadir-hijo-sin-dispositivo-titulo">
+                <h2 id="modal-anadir-hijo-sin-dispositivo-titulo">Añadir hijo sin dispositivo móvil</h2>
+                <p>En este formulario podrás añadir un hijo que no tenga tablet ni móvil propio. Su perfil se crea ya aprobado y podrás gestionarlo tú desde aquí: asignarle tareas, ajustar su saldo y ver su progreso.</p>
+                <form id="form-anadir-hijo-sin-dispositivo" novalidate>
+                    <fieldset>
+                        <legend class="visually-hidden">Añadir hijo sin dispositivo móvil</legend>
+
+                        <div class="campo-form">
+                            <label for="nombre-hijo-sin-dispositivo">Nombre del hijo/a</label>
+                            <input type="text" id="nombre-hijo-sin-dispositivo" name="nombre" placeholder="Ej. Diego" required>
+                            <p class="mensaje-error">Escribe su nombre para continuar.</p>
+                        </div>
+
+                        <div class="campo-form">
+                            <label>Elige un avatar</label>
+                            <div class="selector-avatar-animal" id="selector-avatar-hijo-manual">
+                                <button type="button" class="opcion-avatar-animal seleccionado" data-emoji="🐶" aria-label="Perro">🐶</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🐱" aria-label="Gato">🐱</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🐰" aria-label="Conejo">🐰</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🦊" aria-label="Zorro">🦊</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🐼" aria-label="Panda">🐼</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🐨" aria-label="Koala">🐨</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🦁" aria-label="León">🦁</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🐸" aria-label="Rana">🐸</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🐵" aria-label="Mono">🐵</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🐧" aria-label="Pingüino">🐧</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🐯" aria-label="Tigre">🐯</button>
+                                <button type="button" class="opcion-avatar-animal" data-emoji="🦄" aria-label="Unicornio">🦄</button>
+                            </div>
+                        </div>
+
+                        <p class="texto-ajustes-info">Cuando tenga su propio dispositivo, podrá pedirte acceso desde «Inicie sesión aquí» y creará entonces su PIN.</p>
+
+                        <p class="texto-ajustes-info">Al añadir a un menor declaras poseer su patria potestad o tutela legal y otorgas tu consentimiento para el tratamiento de sus datos (nombre y código de familia) según nuestra Política de Privacidad.</p>
+
+                        <div class="dialog-actions">
+                            <button class="btn btn-secondary" type="button" id="btn-cerrar-anadir-hijo">Cancelar</button>
+                            <button class="btn btn-primary" type="submit">Añadir hijo/a</button>
+                        </div>
+                    </fieldset>
+                </form>
+            </dialog>
+
+            <!-- Ranking Semanal y recompensa: siempre visibles para los padres. -->
+            <div class="resumen-familia-titulo" id="bloque-ranking-padre-inicio" style="margin-top:28px;">
+                    <h2>Ranking Semanal</h2>
+            </div>
+                    <p class="recompensa-semanal-aviso" id="texto-recompensa-padre" style="margin:0 0 14px;">
+                        <span aria-hidden="true">🎁</span> Recompensa de esta semana: <strong>sin definir (ponla en Ajustes)</strong>
+                    </p>
+                    <ol class="lista-ranking" id="ranking-padre-inicio"></ol>
+
+            <!-- Pagos que los hijos han hecho a los padres (transferencias), sin incluir cobros de tareas -->
+            <div class="resumen-familia-titulo" style="margin-top:28px;">
+                    <h2>Pagos recibidos de tus hijos</h2>
+            </div>
+                    <ul class="lista-movimientos-padre" id="lista-movimientos-padre-inicio"></ul>
+        </main>
+
+        <footer>
+            <nav>
+                <a href="#pantalla-padre-inicio"><span class="nav-icon">🏠</span>Inicio</a>
+                <a href="#pantalla-padre-tareas"><span class="nav-icon">📋</span>Tareas</a>
+                <a href="#pantalla-padre-ajustes"><span class="nav-icon">⚙️</span>Ajustes</a>
+            </nav>
+        </footer>
+
+        <!-- Modal: Ajustar saldo de un hijo -->
+        <!-- Modal: Ajustar saldo de un hijo -->
+        <dialog id="modal-ajustar-saldo" aria-labelledby="modal-ajustar-saldo-titulo">
+     <h2 id="modal-ajustar-saldo-titulo">Ajustar saldo</h2>
+    <form id="form-ajustar-saldo">
+        <div class="campo-form">
+            <label>¿Qué ajustas?</label>
+            <div class="selector-tipo" id="tipo-ajustar-saldo">
+                <button type="button" class="chip-tipo activo" data-tipo="dinero">💶 Dinero</button>
+                <button type="button" class="chip-tipo" data-tipo="puntos">⭐ Neats</button>
+            </div>
+        </div>
+        <div class="campo-form">
+            <label for="importe-ajustar-saldo">Importe</label>
+            <input type="number" id="importe-ajustar-saldo" min="0.01" step="0.01" placeholder="0" required>
+        </div>
+        <div class="dialog-actions">
+            <button class="btn btn-secondary" type="button" id="btn-cerrar-ajustar-saldo">Cancelar</button>
+            <button class="btn btn-primary" type="submit">Confirmar</button>
+        </div>
+    </form>
+</dialog>
+
+        <!-- Modal: Tareas pendientes de un hijo (se abre al pulsar su tarjeta en "Tu familia") -->
+        <dialog id="modal-tareas-hijo" aria-labelledby="titulo-modal-tareas-hijo">
+            <h2 id="titulo-modal-tareas-hijo">Tareas pendientes</h2>
+            <div id="resumen-dinero-hijo"></div>
+            <h3>Tareas pendientes</h3>
+            <div class="tareas" id="lista-tareas-modal-hijo"></div>
+            <div class="dialog-actions">
+                <button class="btn btn-secondary" type="button" id="btn-cerrar-tareas-hijo">Cerrar</button>
+            </div>
+        </dialog>
+    </section>
+
+    <!-- ==================== 12. DASHBOARD PADRE - TAREAS ==================== -->
+    <section id="pantalla-padre-tareas" class="pantalla" data-screen>
+        <header>
+            <div class="header-contenido">
+                <p class="titulo-cabecera">Family Neat</p>
+                <button class="campana-header" type="button" data-accion="abrir-notificaciones" aria-label="Notificaciones">🔔<span class="contador-campana" hidden>0</span></button>
+                <button class="boton-ayuda" type="button" data-accion="abrir-ayuda" aria-label="Ayuda">?</button>
+                <button class="perfil-header-btn" type="button" data-accion="abrir-menu-perfil" aria-label="Abrir menú de perfil">
+                    <span class="nombre-header"></span>
+                    <span class="avatar-header" id="avatar-header-padre-tareas" aria-hidden="true"></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="cabecera-tareas-padre">
+                <h2>Tareas de la familia</h2>
+                <button class="btn-exportar" type="button" id="btn-exportar-completadas">⬇ Exportar PDF</button>
+            </div>
+            <div class="filtro-tabs" id="filtro-tareas-padre">
+                <button class="filtro-tab activo" type="button" data-filtro="todas">Todas</button>
+                <button class="filtro-tab" type="button" data-filtro="revision">En revisión</button>
+                <button class="filtro-tab" type="button" data-filtro="pendiente">Pendientes</button>
+            </div>
+            <div class="filtro-hijos" id="filtro-hijos-padre" hidden>
+                <div class="desplegable" id="desplegable-hijo">
+                    <button class="desplegable-boton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Ver tareas de">
+                        <span class="desplegable-valor"></span>
+                        <svg class="desplegable-flecha" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </button>
+                    <ul class="desplegable-lista" role="listbox" hidden></ul>
+                </div>
+            </div>
+            <div class="tareas" id="lista-tareas-padre"></div>
+        </main>
+
+        <button class="btn-flotante" type="button" id="btn-nueva-tarea" aria-label="Añadir nueva tarea">+</button>
+
+        <footer>
+            <nav>
+                <a href="#pantalla-padre-inicio"><span class="nav-icon">🏠</span>Inicio</a>
+                <a href="#pantalla-padre-tareas"><span class="nav-icon">📋</span>Tareas</a>
+                <a href="#pantalla-padre-ajustes"><span class="nav-icon">⚙️</span>Ajustes</a>
+            </nav>
+        </footer>
+
+        <!-- Modal: Nueva tarea -->
+        <dialog id="modal-nueva-tarea" aria-labelledby="modal-nueva-tarea-titulo">
+            <h2 id="modal-nueva-tarea-titulo">Nueva tarea</h2>
+            <p>Asigna una tarea a uno de tus hijos.</p>
+            <form id="form-nueva-tarea">
+                <div class="campo-form">
+                    <label for="titulo-nueva-tarea">Título de la tarea</label>
+                    <input type="text" id="titulo-nueva-tarea" placeholder="Ej. Hacer la cama" required>
+                </div>
+                <div class="campo-form" id="campo-hijo-unico" hidden>
+                    <label for="hijo-nueva-tarea">Asignar a</label>
+                    <select id="hijo-nueva-tarea" required></select>
+                </div>
+                <div class="campo-form" id="campo-hijos-extra" hidden>
+                    <label>Asignar a (puedes elegir varios)</label>
+                    <details class="multi-hijos">
+<summary>Elige hijos</summary>
+<div class="lista-hijos-auto" id="hijos-extra-nueva-tarea"></div>
+</details>
+                </div>
+                <div class="campo-form">
+                    <label for="estancia-nueva-tarea">Estancia</label>
+                    <div class="fila-estancia">
+                    <select id="estancia-nueva-tarea" required>
+                        <option value="salon">Salón</option>
+                        <option value="cocina">Cocina</option>
+                        <option value="bano">Baño</option>
+                        <option value="habitacion">Habitación</option>
+                    </select>
+                    <button class="btn btn-secondary btn-sm" type="button" id="btn-estancia-rapida" data-abrir-modal="modal-estancias" aria-label="Nueva estancia">＋ Nueva</button>
+                    </div>
+                </div>
+                <div id="campos-extra-tarea" hidden>
+                    <div class="campo-form">
+                        <label class="check-legal" for="extra-nueva-tarea">
+                            <input type="checkbox" id="extra-nueva-tarea">
+                            <span>Tarea Adicional (se paga aparte)</span>
+                        </label>
+                    </div>
+                    <div id="detalle-extra-tarea" hidden>
+                        <div class="campo-form">
+                            <label for="importe-extra-tarea">Importe extra (€)</label>
+                            <input type="number" id="importe-extra-tarea" min="0.01" step="0.01" placeholder="0">
+                        </div>
+                        <div class="campo-form">
+                            <label for="destino-extra-tarea">¿Cuándo se paga?</label>
+                            <select id="destino-extra-tarea">
+                                <option value="paga">Sumar a la próxima paga</option>
+                                <option value="puntual">Pago extra puntual al aprobarla</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="fila-doble">
+                    <div class="campo-form" id="campo-dinero-nueva-tarea">
+                        <label for="dinero-nueva-tarea">Dinero (€)</label>
+                        <input type="number" id="dinero-nueva-tarea" min="0" step="0.10" value="1.00">
+                    </div>
+                    <div class="campo-form" id="campo-paga-nueva-tarea" style="display:none;">
+                        <label>Dinero</label>
+                        <div class="indicador-paga">💰 Paga</div>
+                    </div>
+                    <div class="campo-form" id="campo-puntos-nueva-tarea">
+                        <label for="puntos-nueva-tarea">Puntos</label>
+                        <input type="number" id="puntos-nueva-tarea" min="0" step="5" value="10">
+                    </div>
+                </div>
+                <div class="campo-form" id="campo-repetir-tarea">
+                    <label class="check-legal" for="repetir-nueva-tarea">
+                        <input type="checkbox" id="repetir-nueva-tarea">
+                        <span>¿Quieres asignar esta tarea automáticamente?</span>
+                    </label>
+                    <div id="detalle-repetir-tarea" hidden>
+                        <p>La primera aparece hoy y se repite los días marcados.</p>
+                        <div class="dias-semana" id="dias-repetir-tarea"><button type="button" class="chip-tipo activo" data-dia="1" aria-pressed="true">L</button><button type="button" class="chip-tipo activo" data-dia="2" aria-pressed="true">M</button><button type="button" class="chip-tipo activo" data-dia="3" aria-pressed="true">X</button><button type="button" class="chip-tipo activo" data-dia="4" aria-pressed="true">J</button><button type="button" class="chip-tipo activo" data-dia="5" aria-pressed="true">V</button><button type="button" class="chip-tipo activo" data-dia="6" aria-pressed="true">S</button><button type="button" class="chip-tipo activo" data-dia="0" aria-pressed="true">D</button></div>
+                    </div>
+                </div>
+                <div class="fila-doble">
+                    <div class="campo-form" id="campo-fecha-tarea">
+                        <label for="fecha-nueva-tarea">Fecha límite</label>
+                        <input type="date" id="fecha-nueva-tarea" required>
+                    </div>
+                    <div class="campo-form">
+                        <label for="hora-nueva-tarea">Hora</label>
+                        <input type="time" id="hora-nueva-tarea" value="20:00" required>
+                    </div>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" id="btn-cerrar-nueva-tarea">Cancelar</button>
+                    <button class="btn btn-primary" type="submit">Crear tarea</button>
+                </div>
+            </form>
+        </dialog>
+    </section>
+
+    <!-- ==================== 13. DASHBOARD PADRE - APROBACIONES ==================== -->
+    <section id="pantalla-padre-aprobaciones" class="pantalla" data-screen>
+        <header>
+            <div class="header-contenido">
+                <p class="titulo-cabecera">Family Neat</p>
+                <button class="campana-header" type="button" data-accion="abrir-notificaciones" aria-label="Notificaciones">🔔<span class="contador-campana" hidden>0</span></button>
+                <button class="boton-ayuda" type="button" data-accion="abrir-ayuda" aria-label="Ayuda">?</button>
+                <button class="perfil-header-btn" type="button" data-accion="abrir-menu-perfil" aria-label="Abrir menú de perfil">
+                    <span class="nombre-header"></span>
+                    <span class="avatar-header" id="avatar-header-padre-aprob" aria-hidden="true"></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <div class="barra-superior"><button class="btn-atras" type="button" data-ir="pantalla-padre-ajustes" aria-label="Atrás">←</button></div>
+            <h2>Gestión de la familia</h2>
+            <div class="lista-aprobaciones" id="lista-aprobaciones"></div>
+
+            <div class="resumen-familia-titulo" style="margin-top:28px;">
+                <h2>Tu familia</h2>
+            </div>
+            <div class="tarjetas-hijos" id="lista-familia-aprobaciones"></div>
+        </main>
+
+        <footer>
+            <nav>
+                <a href="#pantalla-padre-inicio"><span class="nav-icon">🏠</span>Inicio</a>
+                <a href="#pantalla-padre-tareas"><span class="nav-icon">📋</span>Tareas</a>
+                <a href="#pantalla-padre-ajustes"><span class="nav-icon">⚙️</span>Ajustes</a>
+            </nav>
+        </footer>
+
+        <!-- Modal: confirmar con la contraseña del padre/madre antes de aprobar a un hijo -->
+        <dialog id="modal-confirmar-aprobacion" aria-labelledby="modal-confirmar-aprobacion-titulo">
+            <h2 id="modal-confirmar-aprobacion-titulo">Confirma tu identidad</h2>
+            <p id="texto-confirmar-aprobacion">Introduce tu contraseña para aprobar esta solicitud.</p>
+            <form id="form-confirmar-aprobacion" novalidate>
+                <div class="campo-form">
+                    <label for="password-confirmar-aprobacion">Tu contraseña</label>
+                    <div class="input-con-ojo">
+                        <input type="password" id="password-confirmar-aprobacion" placeholder="Tu contraseña" autocomplete="current-password" required>
+                        <button type="button" class="btn-mostrar-pass" data-objetivo="password-confirmar-aprobacion" aria-label="Mostrar contraseña">👁️</button>
+                    </div>
+                    <p class="mensaje-error" id="error-confirmar-aprobacion">Contraseña incorrecta.</p>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" id="btn-cancelar-confirmar-aprobacion">Cancelar</button>
+                    <button class="btn btn-primary" type="submit">Aprobar</button>
+                </div>
+            </form>
+        </dialog>
+
+    </section>
+
+    <!-- ==================== 14. DASHBOARD PADRE - AJUSTES ==================== -->
+    <section id="pantalla-padre-ajustes" class="pantalla" data-screen>
+        <header>
+            <div class="header-contenido">
+                <p class="titulo-cabecera">Family Neat</p>
+                <button class="campana-header" type="button" data-accion="abrir-notificaciones" aria-label="Notificaciones">🔔<span class="contador-campana" hidden>0</span></button>
+                <button class="boton-ayuda" type="button" data-accion="abrir-ayuda" aria-label="Ayuda">?</button>
+                <button class="perfil-header-btn" type="button" data-accion="abrir-menu-perfil" aria-label="Abrir menú de perfil">
+                    <span class="nombre-header"></span>
+                    <span class="avatar-header" id="avatar-header-padre-ajustes" aria-hidden="true"></span>
+                </button>
+            </div>
+        </header>
+
+        <main>
+            <h2>Ajustes</h2>
+
+            <div class="aviso-eliminacion" id="aviso-eliminacion" role="status" hidden>
+                <p id="aviso-eliminacion-texto"></p>
+                <button class="btn btn-secondary" type="button" id="btn-cancelar-eliminacion">Cancelar eliminación</button>
+            </div>
+
+            <div class="ajustes-perfil">
+                <span class="avatar-header avatar-ajustes" aria-hidden="true"></span>
+                <div class="ajustes-perfil-info">
+                    <strong id="ajustes-resumen-usuario">—</strong>
+                    <span id="ajustes-resumen-email">—</span>
+                    <span class="ajustes-resumen-familia-linea" id="ajustes-resumen-familia">—</span>
+                </div>
+                <button class="ajustes-perfil-editar" type="button" data-accion="abrir-menu-perfil">Editar perfil</button>
+            </div>
+
+            <h3 class="ajustes-grupo-titulo">Tu cuenta</h3>
+            <div class="ajustes-lista">
+                <button class="ajustes-fila" type="button" data-abrir-modal="modal-ajustes-usuario">
+                    <span class="ajustes-icono" aria-hidden="true">👤</span>
+                    <span class="ajustes-texto"><strong>Tu nombre</strong><small id="ajustes-valor-nombre">—</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+                <button class="ajustes-fila" type="button" data-abrir-modal="modal-ajustes-email">
+                    <span class="ajustes-icono" aria-hidden="true">✉️</span>
+                    <span class="ajustes-texto"><strong>Correo de la cuenta</strong><small id="ajustes-valor-email">—</small><span class="insignia-estado" id="ajustes-insignia-email" hidden></span></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+            </div>
+
+            <h3 class="ajustes-grupo-titulo">Familia</h3>
+            <div class="ajustes-lista">
+                <a href="#pantalla-padre-aprobaciones" class="ajustes-fila">
+                    <span class="ajustes-icono" aria-hidden="true">👋</span>
+                    <span class="ajustes-texto"><strong>Gestión de la familia</strong><small>Aprueba, da acceso o elimina hijos</small></span>
+                    <span class="contador-aviso" id="contador-aprobaciones-pendientes-ajustes">0</span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </a>
+                <button class="ajustes-fila" type="button" data-abrir-modal="modal-estancias">
+                    <span class="ajustes-icono" aria-hidden="true">🎨</span>
+                    <span class="ajustes-texto"><strong>Estancias</strong><small id="ajustes-valor-estancias">Salón, cocina, baño…</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+                <button class="ajustes-fila" type="button" data-abrir-modal="modal-foto-familia">
+                    <span class="ajustes-icono foto-familia-ui" aria-hidden="true">🏠</span>
+                    <span class="ajustes-texto"><strong>Foto de la familia</strong><small>Elige una foto para vuestra casa</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+                <button class="ajustes-fila" type="button" data-abrir-modal="modal-ajustes-familia">
+                    <span class="ajustes-icono" aria-hidden="true">🏠</span>
+                    <span class="ajustes-texto"><strong>Nombre de la familia</strong><small id="ajustes-valor-familia">—</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+                <div class="ajustes-fila ajustes-fila-codigo">
+                    <span class="ajustes-icono" aria-hidden="true">🔗</span>
+                    <span class="ajustes-texto"><strong>Código de familia</strong><small class="texto-codigo" id="texto-codigo-familia-ajustes">NEAT-000000</small></span>
+                    <button class="btn-copiar" type="button" id="btn-copiar-codigo-ajustes">Copiar</button>
+                </div>
+            </div>
+
+            <h3 class="ajustes-grupo-titulo">Dinero y premios</h3>
+            <div class="ajustes-lista">
+                <button class="ajustes-fila" type="button" data-abrir-modal="modal-automatizacion">
+                    <span class="ajustes-icono" aria-hidden="true">🔁</span>
+                    <span class="ajustes-texto"><strong>Automatización de tareas</strong><small id="ajustes-valor-automatizacion">Sin tareas automáticas</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+                <button class="ajustes-fila" type="button" id="tarjeta-modo-pago" data-abrir-modal="modal-ajustes-pago">
+                    <span class="ajustes-icono" aria-hidden="true">💶</span>
+                    <span class="ajustes-texto"><strong>Modo de pago</strong><small id="ajustes-valor-pago">—</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+                <button class="ajustes-fila" type="button" data-abrir-modal="modal-ajustes-recompensa">
+                    <span class="ajustes-icono" aria-hidden="true">🏆</span>
+                    <span class="ajustes-texto"><strong>Configuración del ranking</strong><small id="ajustes-valor-recompensa">Sin definir</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+            </div>
+
+            <h3 class="ajustes-grupo-titulo">Ayuda</h3>
+            <div class="ajustes-lista">
+                <button class="ajustes-fila" type="button" id="btn-ver-tutorial" data-accion="ver-tutorial">
+                    <span class="ajustes-icono" aria-hidden="true">❓</span>
+                    <span class="ajustes-texto"><strong>Ver tutorial</strong><small>Repasa cómo funciona Family Neat</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+            </div>
+
+            <h3 class="ajustes-grupo-titulo">Seguridad</h3>
+            <div class="ajustes-lista">
+                <button class="ajustes-fila" type="button" data-abrir-modal="modal-ajustes-password">
+                    <span class="ajustes-icono" aria-hidden="true">🔒</span>
+                    <span class="ajustes-texto"><strong>Cambiar contraseña</strong><small>Actualiza la contraseña de tu cuenta</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+                <button class="ajustes-fila" type="button" id="btn-abrir-restablecer-pin">
+                    <span class="ajustes-icono" aria-hidden="true">🔢</span>
+                    <span class="ajustes-texto"><strong>Restablecer PIN de un hijo</strong><small>Si tu hijo/a ha olvidado su PIN</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+                <button class="ajustes-fila" type="button" data-abrir-recuperar-password>
+                    <span class="ajustes-icono" aria-hidden="true">✉️</span>
+                    <span class="ajustes-texto"><strong>Recuperar contraseña por email</strong><small>Te enviamos un enlace para crear una nueva</small></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </button>
+            </div>
+
+            <h3 class="ajustes-grupo-titulo">Información legal</h3>
+            <div class="ajustes-lista">
+                <a href="#pantalla-privacidad" class="ajustes-fila">
+                    <span class="ajustes-icono" aria-hidden="true">🛡️</span>
+                    <span class="ajustes-texto"><strong>Política de Privacidad</strong></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </a>
+                <a href="#pantalla-terminos" class="ajustes-fila">
+                    <span class="ajustes-icono" aria-hidden="true">📄</span>
+                    <span class="ajustes-texto"><strong>Términos y Condiciones</strong></span>
+                    <span class="flecha-ajustes" aria-hidden="true">›</span>
+                </a>
+            </div>
+
+            <button class="btn-cerrar-sesion-ajustes" type="button" id="btn-cerrar-sesion-ajustes">⎋ Cerrar sesión</button>
+            <p class="ajustes-pie">Cerrar sesión no borra ningún dato; solo sales de esta cuenta en este dispositivo.<br>Versión Beta 4.0</p>
+            <button class="btn-danger-texto" type="button" id="btn-eliminar-cuenta">Eliminar cuenta</button>
+
+            <dialog id="modal-eliminar-cuenta" aria-labelledby="modal-eliminar-cuenta-titulo">
+                <h2 id="modal-eliminar-cuenta-titulo">Eliminar cuenta</h2>
+                <p>Se borrarán dentro de 30 días tu cuenta y toda la familia: perfiles de los hijos, tareas, saldos y objetivos. Hasta entonces puedes cancelarlo desde Ajustes.</p>
+                <form id="form-eliminar-cuenta" novalidate>
+                    <div class="campo-form">
+                        <label for="eliminar-password">Tu contraseña</label>
+                        <input type="password" id="eliminar-password" autocomplete="current-password" required>
+                        <p class="mensaje-error">Escribe tu contraseña.</p>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-secondary" type="button" data-cerrar-modal>Volver</button>
+                        <button class="btn btn-peligro" type="submit">Eliminar cuenta</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <!-- Diálogos de Ajustes -->
+            <dialog id="modal-estancias" aria-labelledby="modal-estancias-titulo">
+                <h2 id="modal-estancias-titulo">🎨 Estancias</h2>
+                <p>Crea las estancias de tu casa y elige el color de cada una.</p>
+                <ul class="lista-estancias" id="lista-estancias"></ul>
+                <form id="form-estancia" novalidate>
+                    <div class="campo-form">
+                        <label for="estancia-nombre">Nueva estancia</label>
+                        <input type="text" id="estancia-nombre" maxlength="24" placeholder="Ej. Jardín" required>
+                        <p class="mensaje-error">Escribe un nombre.</p>
+                    </div>
+                    <div class="campo-form">
+                        <label for="estancia-color">Color</label>
+                        <div class="colores-estancia" id="colores-estancia">
+                            <button type="button" class="muestra-color" data-color="#E5484D" style="background:#E5484D" aria-label="Color #E5484D"></button><button type="button" class="muestra-color" data-color="#F5A524" style="background:#F5A524" aria-label="Color #F5A524"></button><button type="button" class="muestra-color" data-color="#F2D100" style="background:#F2D100" aria-label="Color #F2D100"></button><button type="button" class="muestra-color" data-color="#30A46C" style="background:#30A46C" aria-label="Color #30A46C"></button><button type="button" class="muestra-color" data-color="#00C9A7" style="background:#00C9A7" aria-label="Color #00C9A7"></button><button type="button" class="muestra-color" data-color="#0091FF" style="background:#0091FF" aria-label="Color #0091FF"></button><button type="button" class="muestra-color" data-color="#8E4EC6" style="background:#8E4EC6" aria-label="Color #8E4EC6"></button><button type="button" class="muestra-color" data-color="#E93D82" style="background:#E93D82" aria-label="Color #E93D82"></button>
+                            <label class="muestra-paleta" title="Elegir otro color" aria-label="Elegir otro color">🎨<input type="color" id="estancia-color" value="#00C9A7" aria-label="Otro color"></label>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" type="submit">＋ Añadir estancia</button>
+                </form>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" data-cerrar-modal>Cerrar</button>
+                </div>
+            </dialog>
+
+            <dialog id="modal-automatizacion" aria-labelledby="modal-automatizacion-titulo">
+                <h2 id="modal-automatizacion-titulo">🔁 Automatización de tareas</h2>
+                <p>Estas tareas aparecen el día que las creas y después cada día que elijas. Se reinician a las 00:00. Si no se hacen a tiempo, te avisamos.</p>
+                <ul class="lista-automatizaciones" id="lista-automatizaciones"></ul>
+                <button class="btn btn-primary" type="button" id="btn-nueva-automatizacion">＋ Añadir tarea automática</button>
+                <button class="btn btn-secondary" type="button" id="btn-reiniciar-automaticas" style="margin-top:10px;" hidden>🔄 Reiniciar tareas de hoy</button>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" data-cerrar-modal>Cerrar</button>
+                </div>
+            </dialog>
+
+            <dialog id="modal-nueva-automatizacion" aria-labelledby="modal-nueva-automatizacion-titulo">
+                <h2 id="modal-nueva-automatizacion-titulo">Nueva tarea automática</h2>
+                <form id="form-nueva-automatizacion" novalidate>
+                    <div class="campo-form">
+                        <label for="auto-titulo">Título de la tarea</label>
+                        <input type="text" id="auto-titulo" placeholder="Ej. Hacer la cama" maxlength="60" required>
+                        <p class="mensaje-error">Escribe un título.</p>
+                    </div>
+                    <div class="campo-form">
+                        <label>Asignar a (puedes elegir varios)</label>
+                        <details class="multi-hijos">
+<summary>Elige hijos</summary>
+<div class="lista-hijos-auto" id="auto-hijos"></div>
+</details>
+                    </div>
+                    <div class="campo-form">
+                        <label for="auto-estancia">Estancia</label>
+                        <select id="auto-estancia">
+                            <option value="salon">Salón</option>
+                            <option value="cocina">Cocina</option>
+                            <option value="bano">Baño</option>
+                            <option value="habitacion">Habitación</option>
+                        </select>
+                    </div>
+                    <div class="fila-doble">
+                        <div class="campo-form" id="auto-campo-dinero">
+                            <label for="auto-dinero">Dinero (€)</label>
+                            <input type="number" id="auto-dinero" min="0" step="0.10" value="1.00">
+                        </div>
+                        <div class="campo-form" id="auto-campo-paga" style="display:none;">
+                            <label>Dinero</label>
+                            <div class="indicador-paga">💰 Paga</div>
+                        </div>
+                        <div class="campo-form" id="auto-campo-puntos">
+                            <label for="auto-puntos">Puntos</label>
+                            <input type="number" id="auto-puntos" min="0" step="5" value="10">
+                        </div>
+                    </div>
+                    <div class="campo-form">
+                        <label for="auto-hora">Hora límite</label>
+                        <input type="time" id="auto-hora" value="20:00" required>
+                    </div>
+                    <div class="campo-form">
+                        <label>¿Cuándo?</label>
+                        <div class="selector-tipo" id="auto-frecuencia">
+                            <button type="button" class="chip-tipo activo" data-frecuencia="todos">Todos los días</button>
+                            <button type="button" class="chip-tipo" data-frecuencia="algunos">Algunos días</button>
+                        </div>
+                        <div class="dias-semana" id="auto-dias" hidden>
+                            <button type="button" class="chip-tipo" data-dia="1">L</button>
+                            <button type="button" class="chip-tipo" data-dia="2">M</button>
+                            <button type="button" class="chip-tipo" data-dia="3">X</button>
+                            <button type="button" class="chip-tipo" data-dia="4">J</button>
+                            <button type="button" class="chip-tipo" data-dia="5">V</button>
+                            <button type="button" class="chip-tipo" data-dia="6">S</button>
+                            <button type="button" class="chip-tipo" data-dia="0">D</button>
+                        </div>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                        <button class="btn btn-primary" type="submit">Guardar</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="modal-foto-familia" aria-labelledby="modal-foto-familia-titulo">
+                <h2 id="modal-foto-familia-titulo">Foto de la familia</h2>
+                <p>La verá toda la familia.</p>
+                <div id="vista-foto-familia" role="img" aria-label="Foto actual de la familia" hidden></div>
+                <div class="opciones-cargar-foto">
+                    <label class="btn btn-primary" for="input-foto-familia-camara">📸 Hacer foto</label>
+                    <label class="btn btn-secondary" for="input-foto-familia">🖼️ Subir foto</label>
+                </div>
+                <button class="btn btn-secondary" type="button" id="btn-ajustar-foto-familia" hidden>✂️ Ajustar foto</button>
+                <input type="file" id="input-foto-familia-camara" accept="image/*" capture="environment" class="visually-hidden">
+                <input type="file" id="input-foto-familia" accept="image/*" class="visually-hidden">
+                <div class="dialog-actions">
+                    <button class="btn-danger-texto" type="button" id="btn-quitar-foto-familia" hidden>Quitar foto</button>
+                    <button class="btn btn-secondary" type="button" data-cerrar-modal>Cerrar</button>
+                </div>
+            </dialog>
+
+            <dialog id="modal-ajustes-usuario" aria-labelledby="modal-ajustes-usuario-titulo">
+                <h2 id="modal-ajustes-usuario-titulo">Tu nombre</h2>
+                <p>Así te verá tu familia.</p>
+                <form id="form-ajustes-usuario" novalidate>
+                    <div class="campo-form">
+                        <label for="ajustes-nombre-usuario">Nombre</label>
+                        <input type="text" id="ajustes-nombre-usuario" maxlength="40" autocomplete="given-name" required>
+                        <p class="mensaje-error">Escribe tu nombre.</p>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                        <button class="btn btn-primary" type="submit">Guardar</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="modal-ajustes-email" aria-labelledby="modal-ajustes-email-titulo">
+                <h2 id="modal-ajustes-email-titulo">Cambiar correo</h2>
+                <p>Te enviaremos un enlace al correo nuevo. El cambio se aplica cuando lo abras.</p>
+                <form id="form-ajustes-email" novalidate>
+                    <div class="campo-form">
+                        <label for="ajustes-email-nuevo">Correo nuevo</label>
+                        <input type="email" id="ajustes-email-nuevo" autocomplete="email" required>
+                        <p class="mensaje-error">Escribe un correo válido.</p>
+                    </div>
+                    <div class="campo-form">
+                        <label for="ajustes-email-password">Tu contraseña</label>
+                        <input type="password" id="ajustes-email-password" autocomplete="current-password" required>
+                        <p class="mensaje-error">Escribe tu contraseña.</p>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                        <button class="btn btn-primary" type="submit">Enviar enlace</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="modal-ajustes-familia" aria-labelledby="modal-ajustes-familia-titulo">
+                <h2 id="modal-ajustes-familia-titulo">Nombre de la familia</h2>
+                <p>Así aparecerá tu casa en la app.</p>
+                <form id="form-ajustes-nombre-familia" novalidate>
+                    <div class="campo-form">
+                        <label for="ajustes-nombre-familia">Nombre</label>
+                        <input type="text" id="ajustes-nombre-familia" name="ajustes-nombre-familia" placeholder="Nombre de tu familia" required>
+                        <p class="mensaje-error">Escribe un nombre para la familia.</p>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                        <button class="btn btn-primary" type="submit">Guardar</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="modal-ajustes-pago" aria-labelledby="modal-ajustes-pago-titulo">
+                <h2 id="modal-ajustes-pago-titulo">Modo de pago</h2>
+                <p>¿Cómo reciben dinero los hijos?</p>
+                <div class="campo-form">
+                    <div class="selector-tipo" id="selector-modo-pago">
+                        <button type="button" class="chip-tipo" data-modo="paga">💰 Paga fija</button>
+                        <button type="button" class="chip-tipo" data-modo="tarea">✅ Por tarea</button>
+                    </div>
+                </div>
+                <div id="campos-paga-fija" style="display:none;">
+                    <p>Pon la paga de cada hijo/a. Se abona sola al cumplirse el plazo, o con el botón «Pagar» de aquí.</p>
+                    <div id="lista-pagas-hijos"></div>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                    <button class="btn btn-primary" type="button" id="btn-guardar-modo-pago">Guardar</button>
+                </div>
+            </dialog>
+
+            <dialog id="modal-ajustes-recompensa" aria-labelledby="modal-ajustes-recompensa-titulo">
+                <h2 id="modal-ajustes-recompensa-titulo">🏆 Configuración del ranking</h2>
+                <p>El ranking se cierra el día y la hora que elijas, y empieza de cero.</p>
+                <div class="campo-form">
+                    <label for="ajustes-ranking-dia">Día</label>
+                    <select id="ajustes-ranking-dia"><option value="1">Lunes</option><option value="2">Martes</option><option value="3">Miércoles</option><option value="4">Jueves</option><option value="5">Viernes</option><option value="6">Sábado</option><option value="0">Domingo</option></select>
+                </div>
+                <div class="campo-form">
+                    <label for="ajustes-ranking-hora">Hora</label>
+                    <input type="time" id="ajustes-ranking-hora" value="00:00" step="900">
+                    <small>En cuartos de hora: 20:00, 20:15, 20:30…</small>
+                </div>
+                <label><input type="checkbox" id="ajustes-ranking-avisar" checked> Avisar del ganador</label>
+                <div class="campo-form">
+                    <label for="ajustes-recompensa-texto">Premio (opcional)</label>
+                    <input type="text" id="ajustes-recompensa-texto" placeholder="Ej. Elegir la peli del viernes" maxlength="80">
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                    <button class="btn btn-primary" type="button" id="btn-guardar-recompensa">Guardar</button>
+                </div>
+            </dialog>
+
+            <dialog id="modal-ajustes-password" aria-labelledby="modal-ajustes-password-titulo">
+                <h2 id="modal-ajustes-password-titulo">Cambiar contraseña</h2>
+                <p>Por seguridad, confirma primero tu contraseña actual.</p>
+                <form id="form-ajustes-password" novalidate>
+                    <div class="campo-form">
+                        <label for="ajustes-password-actual">Contraseña actual</label>
+                        <div class="input-con-ojo">
+                            <input type="password" id="ajustes-password-actual" name="ajustes-password-actual" placeholder="Tu contraseña actual" autocomplete="current-password" required>
+                            <button type="button" class="btn-mostrar-pass" data-objetivo="ajustes-password-actual" aria-label="Mostrar contraseña">👁️</button>
+                        </div>
+                        <p class="mensaje-error">Introduce tu contraseña actual.</p>
+                    </div>
+                    <div class="campo-form">
+                        <label for="ajustes-password-nueva">Nueva contraseña</label>
+                        <div class="input-con-ojo">
+                            <input type="password" id="ajustes-password-nueva" name="ajustes-password-nueva" placeholder="Mínimo 8 caracteres" minlength="8" autocomplete="new-password" required>
+                            <button type="button" class="btn-mostrar-pass" data-objetivo="ajustes-password-nueva" aria-label="Mostrar contraseña">👁️</button>
+                        </div>
+                        <p class="mensaje-error">La contraseña debe tener al menos 8 caracteres.</p>
+                    </div>
+                    <div class="enlaces-ayuda enlaces-ayuda-izq">
+                        <button type="button" class="enlace-recuperar" data-abrir-recuperar-password>¿No recuerdas tu contraseña actual?</button>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                        <button class="btn btn-primary" type="submit">Cambiar</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <dialog id="modal-restablecer-pin" aria-labelledby="modal-restablecer-pin-titulo">
+                <h2 id="modal-restablecer-pin-titulo">Restablecer PIN</h2>
+                <p>Elige a tu hijo/a y escribe su nuevo PIN de 4 números.</p>
+                <form id="form-restablecer-pin" novalidate>
+                    <div class="campo-form">
+                        <label for="pin-reset-hijo">Hijo/a</label>
+                        <select id="pin-reset-hijo" required></select>
+                    </div>
+                    <div class="campo-form">
+                        <label for="pin-reset-nuevo">Nuevo PIN</label>
+                        <div class="input-con-ojo">
+                            <input type="password" id="pin-reset-nuevo" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="••••" required>
+                            <button type="button" class="btn-mostrar-pass" data-objetivo="pin-reset-nuevo" aria-label="Mostrar PIN">👁️</button>
+                        </div>
+                        <p class="mensaje-error">El PIN debe tener 4 números.</p>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                        <button class="btn btn-primary" type="submit">Guardar PIN</button>
+                    </div>
+                </form>
+            </dialog>
+        </main>
+
+        <footer>
+            <nav>
+                <a href="#pantalla-padre-inicio"><span class="nav-icon">🏠</span>Inicio</a>
+                <a href="#pantalla-padre-tareas"><span class="nav-icon">📋</span>Tareas</a>
+                <a href="#pantalla-padre-ajustes"><span class="nav-icon">⚙️</span>Ajustes</a>
+            </nav>
+        </footer>
+    </section>
+
+    <!-- ==================== 17. POLÍTICA DE PRIVACIDAD ==================== -->
+    <section id="pantalla-privacidad" class="pantalla" data-screen>
+        <div class="pantalla-contenido pantalla-legal">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+            <span class="eyebrow">Legal</span>
+            <h1>Política de Privacidad</h1>
+            <p class="legal-fecha">Fecha de última actualización: 22 de diciembre de 2026</p>
+
+            <article class="texto-legal">
+                <p>En Family Neat, nos tomamos muy en serio la privacidad de nuestros usuarios, especialmente la de los menores. Esta Política de Privacidad explica cómo recogemos, usamos, almacenamos y protegemos tus datos personales al usar nuestra aplicación.</p>
+
+                <h2>1. ¿Quién es el Responsable del Tratamiento de tus datos?</h2>
+                <p>El responsable del tratamiento de tus datos personales es <strong>Javier Osorio Sordo</strong>, con sede en Camargo. Para cualquier duda o consulta sobre esta política, puedes contactarnos en el email: <a href="mailto:politicadeprivacidad@stromstudio.dev">politicadeprivacidad@stromstudio.dev</a></p>
+
+                <h2>2. ¿Qué datos recogemos y para qué los usamos?</h2>
+                <p>Recogemos datos para que la app funcione correctamente y puedas gestionar las tareas y recompensas de tu familia, limitándonos estrictamente a lo necesario:</p>
+
+                <h3>a) Datos de los adultos (padres/tutores)</h3>
+                <ul>
+                    <li><strong>Registro con email y contraseña:</strong> nombre, dirección de email y contraseña (almacenada de forma cifrada).</li>
+                </ul>
+                <p><strong>¿Para qué los usamos?</strong> Iniciar sesión, gestionar la cuenta de padre/tutor, crear y administrar la familia dentro de la app y enviar comunicaciones importantes sobre el servicio.</p>
+
+                <h3>b) Datos de los menores (hijos)</h3>
+                <ul>
+                    <li>Nombre (para identificación y asignación de tareas).</li>
+                    <li>PIN secreto de 4 dígitos (para acceso seguro a su perfil).</li>
+                    <li>Código «neat» de familia (para vinculación al núcleo familiar).</li>
+                    <li>Avatar elegido o, si lo deseas, una foto de perfil.</li>
+                </ul>
+                <p><strong>¿Para qué los usamos?</strong> Acceso de los menores a su perfil, asignación de tareas, gestión de recompensas y «neats», y participación según las normas establecidas por los tutores.</p>
+
+                <h3>c) Datos de uso de la familia</h3>
+                <ul>
+                    <li>Si activas los avisos, un identificador del dispositivo para enviarte notificaciones.</li>
+                    <li>Tareas, estancias, saldos virtuales («dinero» y «neats»), movimientos, objetivos de ahorro y recompensas.</li>
+                    <li>Fotos de perfil y foto de la familia, si decides subirlas. Se te pedirá acceso a la cámara o a la galería únicamente en ese momento y puedes quitarlas cuando quieras.</li>
+                </ul>
+
+                <h2>3. Consentimiento para los datos de los menores</h2>
+                <p>El padre o tutor legal que crea la familia otorga el consentimiento explícito para el tratamiento de los datos de los menores añadidos, declarando poseer la patria potestad o tutela legal.</p>
+
+                <h2>4. Almacenamiento y Seguridad</h2>
+                <p>Los datos se almacenan de forma segura en Firebase (plataforma de Google). Implementamos medidas técnicas y organizativas rigurosas para garantizar la protección contra alteraciones, pérdidas o accesos no autorizados.</p>
+
+                <h2>5. Comunicación con Terceros</h2>
+                <p>No compartimos tus datos personales con terceros, salvo requerimiento legal o necesidad estricta para el funcionamiento operativo (como Google para autenticación y Firebase para almacenamiento).</p>
+
+                <h2>6. Tus Derechos</h2>
+                <p>Puedes ejercer tus derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad enviando un correo a <a href="mailto:politicadeprivacidad@stromstudio.dev">politicadeprivacidad@stromstudio.dev</a>. Asimismo, tienes derecho a reclamar ante la Agencia Española de Protección de Datos (AEPD).</p>
+
+                <h2>7. Modificaciones</h2>
+                <p>Cualquier actualización de esta política será notificada a través de la aplicación o por correo electrónico.</p>
+            </article>
+
+            <div class="enlace-cruzado-legal">
+                <a href="#pantalla-terminos">Ver Términos y Condiciones de Uso →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 18. TÉRMINOS Y CONDICIONES ==================== -->
+    <section id="pantalla-terminos" class="pantalla" data-screen>
+        <div class="pantalla-contenido pantalla-legal">
+            <div class="barra-superior"><button class="btn-atras" type="button" data-accion="volver" aria-label="Volver">←</button></div>
+            <span class="eyebrow">Legal</span>
+            <h1>Términos y Condiciones de Uso</h1>
+            <p class="legal-fecha">Fecha de última actualización: 22 de diciembre de 2026</p>
+
+            <article class="texto-legal">
+                <p>¡Bienvenido/a a Family Neat! Estos Términos y Condiciones de Uso (TyC) regulan el acceso y uso de la aplicación móvil Family Neat, propiedad de <strong>Javier Osorio Sordo</strong>, con sede en Camargo. Al usar la App, aceptas cumplir con los mismos.</p>
+
+                <h2>1. ¿Qué es Family Neat?</h2>
+                <p>Es una aplicación diseñada para ayudar a las familias a organizar y gestionar las tareas del hogar, motivando a los menores mediante un sistema de recompensas virtuales.</p>
+
+                <h2>2. Uso de la App y Cuentas</h2>
+                <ul>
+                    <li><strong>Registro:</strong> los usuarios adultos deben registrarse mediante correo electrónico y contraseña.</li>
+                    <li><strong>Familias:</strong> los adultos son responsables de crear y administrar la familia, incluyendo la incorporación de otros miembros y menores.</li>
+                    <li><strong>Menores:</strong> su uso se realiza bajo la supervisión y consentimiento exclusivo de sus padres o tutores legales.</li>
+                </ul>
+
+                <h2>3. El «Dinero» y los «Neats» (¡MUY IMPORTANTE!)</h2>
+                <div class="aviso-legal-destacado">
+                    <ul>
+                        <li><strong>Naturaleza virtual:</strong> los «neats» y saldos virtuales carecen de valor monetario real, legal o comercial fuera de la App. No son criptomonedas ni dinero electrónico.</li>
+                        <li><strong>Sistema de registro:</strong> funciona exclusivamente como un libro de cuentas digital doméstico.</li>
+                        <li><strong>Sin transacciones reales:</strong> Family Neat no procesa pagos en dinero real. Cualquier intercambio económico real entre familiares es ajeno a la aplicación y responsabilidad exclusiva de las partes.</li>
+                    </ul>
+                </div>
+
+                <h2>4. Responsabilidades del Usuario</h2>
+                <p>Te comprometes a un uso lícito, a aportar información veraz, a custodiar tus credenciales (contraseña y PIN) y a ejercer una correcta supervisión sobre los menores a tu cargo.</p>
+
+                <h2>5. Limitación de Responsabilidad</h2>
+                <p>Nos esforzamos por mantener la disponibilidad y seguridad de la App, pero no garantizamos un servicio ininterrumpido ni asumimos responsabilidad por daños derivados del mal uso de la misma, más allá de lo establecido legalmente.</p>
+
+                <h2>6. Propiedad Intelectual</h2>
+                <p>Todos los derechos sobre la App (código, diseño, gráficos, textos y marcas) pertenecen a Javier Osorio Sordo o cuentan con la debida autorización.</p>
+
+                <h2>7. Ley Aplicable y Jurisdicción</h2>
+                <p>Estos términos se rigen por la legislación española. Para cualquier controversia, las partes se someten expresamente a la jurisdicción de los juzgados y tribunales de Camargo.</p>
+
+                <h2>8. Contacto</h2>
+                <p>Para consultas sobre estos Términos y Condiciones, escribe a: <a href="mailto:politicadeprivacidad@stromstudio.dev">politicadeprivacidad@stromstudio.dev</a></p>
+            </article>
+
+            <div class="enlace-cruzado-legal">
+                <a href="#pantalla-privacidad">Ver Política de Privacidad →</a>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================== RECUPERACIÓN DE ACCESO ==================== -->
+    <dialog id="modal-recuperar-password" aria-labelledby="modal-recuperar-password-titulo">
+        <div class="dialog-header">
+            <span class="dialog-emoji" aria-hidden="true">🔑</span>
+            <h2 id="modal-recuperar-password-titulo">Recupera tu contraseña</h2>
+        </div>
+
+        <div id="vista-reset-email">
+            <p>Escribe el email con el que te registraste y te enviaremos un enlace para crear una contraseña nueva.</p>
+            <form id="form-reset-email" novalidate>
+                <div class="campo-form">
+                    <label for="reset-email">Email</label>
+                    <input type="email" id="reset-email" autocomplete="email" placeholder="tu@email.com" required>
+                    <p class="mensaje-error">Introduce un email válido.</p>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                    <button class="btn btn-primary" type="submit" id="btn-enviar-reset">Enviar enlace</button>
+                </div>
+            </form>
+        </div>
+
+        <div id="vista-reset-enviado" hidden>
+            <p>Si existe una cuenta con <strong id="reset-email-destino"></strong>, recibirás un correo en unos instantes. Revisa también la carpeta de spam.</p>
+            <ol class="pasos-recuperar">
+                <li>Abre el correo y pulsa el enlace.</li>
+                <li>Crea tu nueva contraseña en la página que se abre.</li>
+                <li>Vuelve aquí y escríbela para activarla en la app.</li>
+            </ol>
+            <form id="form-reset-sync" novalidate>
+                <div class="campo-form">
+                    <label for="reset-password-nueva">Nueva contraseña</label>
+                    <div class="input-con-ojo">
+                        <input type="password" id="reset-password-nueva" placeholder="La que acabas de crear" minlength="8" autocomplete="new-password" required>
+                        <button type="button" class="btn-mostrar-pass" data-objetivo="reset-password-nueva" aria-label="Mostrar contraseña">👁️</button>
+                    </div>
+                    <p class="mensaje-error">Mínimo 8 caracteres.</p>
+                </div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" data-cerrar-modal>Cerrar</button>
+                    <button class="btn btn-primary" type="submit" id="btn-activar-password">Activar contraseña</button>
+                </div>
+            </form>
+            <div class="enlaces-ayuda">
+                <button type="button" class="enlace-recuperar" id="btn-reset-reenviar">Reenviar enlace</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="modal-recuperar-codigo" aria-labelledby="modal-recuperar-codigo-titulo">
+        <div class="dialog-header">
+            <span class="dialog-emoji" aria-hidden="true">🔎</span>
+            <h2 id="modal-recuperar-codigo-titulo">Recupera el código NEAT</h2>
+        </div>
+        <div class="selector-tipo" id="selector-rol-codigo" style="margin-bottom:18px;">
+            <button type="button" class="chip-tipo activo" data-rol="padre">Padre / Madre</button>
+            <button type="button" class="chip-tipo" data-rol="hijo">Hijo / Hija</button>
+        </div>
+
+        <div id="panel-codigo-padre">
+            <div id="vista-codigo-form">
+                <p>Confirma tu email y contraseña para ver el código de tu familia.</p>
+                <form id="form-recuperar-codigo" novalidate>
+                    <div class="campo-form">
+                        <label for="codigo-rec-email">Email</label>
+                        <input type="email" id="codigo-rec-email" autocomplete="email" placeholder="tu@email.com" required>
+                        <p class="mensaje-error">Introduce un email válido.</p>
+                    </div>
+                    <div class="campo-form">
+                        <label for="codigo-rec-password">Contraseña</label>
+                        <div class="input-con-ojo">
+                            <input type="password" id="codigo-rec-password" placeholder="Tu contraseña" autocomplete="current-password" required>
+                            <button type="button" class="btn-mostrar-pass" data-objetivo="codigo-rec-password" aria-label="Mostrar contraseña">👁️</button>
+                        </div>
+                        <p class="mensaje-error">Escribe tu contraseña.</p>
+                    </div>
+                    <div class="enlaces-ayuda enlaces-ayuda-izq">
+                        <button type="button" class="enlace-recuperar" data-abrir-recuperar-password>¿Olvidaste también tu contraseña?</button>
+                    </div>
+                    <div class="dialog-actions">
+                        <button class="btn btn-secondary" type="button" data-cerrar-modal>Cancelar</button>
+                        <button class="btn btn-primary" type="submit" id="btn-ver-codigo">Ver código</button>
+                    </div>
+                </form>
+            </div>
+            <div id="vista-codigo-resultado" hidden>
+                <p>Este es el código de tu familia. Compártelo solo con quien quieras que se una.</p>
+                <div class="codigo-recuperado" id="codigo-recuperado">NEAT-000000</div>
+                <div class="dialog-actions">
+                    <button class="btn btn-secondary" type="button" id="btn-copiar-codigo-recuperado">Copiar</button>
+                    <button class="btn btn-primary" type="button" id="btn-usar-codigo-recuperado">Usar este código</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="panel-codigo-hijo" hidden>
+            <p>Tu código de familia lo tienen tus padres. Pídeselo: lo ven en la pantalla de <strong>Inicio</strong> y en <strong>Ajustes</strong> de su app y tiene este formato: <span class="texto-codigo-inline">NEAT-123456</span>.</p>
+            <div class="dialog-actions">
+                <button class="btn btn-primary" type="button" data-cerrar-modal>Entendido</button>
+            </div>
+        </div>
+    </dialog>
+
+    <dialog id="modal-recuperar-pin" aria-labelledby="modal-recuperar-pin-titulo">
+        <div class="dialog-header">
+            <span class="dialog-emoji" aria-hidden="true">🤔</span>
+            <h2 id="modal-recuperar-pin-titulo">¿Olvidaste tu PIN?</h2>
+        </div>
+        <p>No pasa nada. Tus padres pueden ponerte uno nuevo en un momento:</p>
+        <ol class="pasos-recuperar">
+            <li>Pídeles que abran su app de Family Neat.</li>
+            <li>Que vayan a <strong>Ajustes</strong> y pulsen <strong>Restablecer PIN de un hijo</strong>.</li>
+            <li>Que elijan tu nombre y escriban tu PIN nuevo.</li>
+        </ol>
+        <div class="dialog-actions">
+            <button class="btn btn-primary" type="button" data-cerrar-modal>Entendido</button>
+        </div>
+    </dialog>
+
+    <!-- PIN obligatorio tras recibir acceso: no se puede cerrar sin guardarlo -->
+    <dialog id="modal-crear-pin" aria-labelledby="modal-crear-pin-titulo">
+        <h2 id="modal-crear-pin-titulo">Crea tu PIN secreto</h2>
+        <p>Ya tienes acceso. Elige 4 números para entrar las próximas veces.</p>
+        <form id="form-crear-pin" novalidate>
+            <div class="campo-form">
+                <label for="crear-pin">Tu PIN</label>
+                <div class="input-con-ojo">
+                    <input type="password" id="crear-pin" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" required>
+                    <button type="button" class="btn-mostrar-pass" data-objetivo="crear-pin" aria-label="Mostrar PIN">👁️</button>
+                </div>
+            </div>
+            <div class="campo-form">
+                <label for="crear-pin-repetir">Repite el PIN</label>
+                <div class="input-con-ojo">
+                    <input type="password" id="crear-pin-repetir" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off" required>
+                    <button type="button" class="btn-mostrar-pass" data-objetivo="crear-pin-repetir" aria-label="Mostrar PIN">👁️</button>
+                </div>
+            </div>
+            <p id="error-crear-pin" role="alert"></p>
+            <div class="dialog-actions">
+                <button class="btn btn-primary" type="submit">Guardar y entrar</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog id="modal-ayuda" aria-labelledby="modal-ayuda-titulo">
+        <h2 id="modal-ayuda-titulo">Ayuda</h2>
+        <div id="ayuda-preguntas"></div>
+        <button class="btn btn-primary" type="button" data-accion="ver-tutorial">Ver tutorial</button>
+        <div class="dialog-actions">
+            <button class="btn btn-secondary" type="button" data-cerrar-modal>Cerrar</button>
+        </div>
+    </dialog>
+
+    <dialog id="modal-confirmar" aria-labelledby="confirmar-titulo">
+        <h2 id="confirmar-titulo">¿Seguro?</h2>
+        <p id="confirmar-texto"></p>
+        <div class="dialog-actions">
+            <button class="btn btn-secondary" type="button" id="confirmar-cancelar">Cancelar</button>
+            <button class="btn btn-peligro" type="button" id="confirmar-aceptar">Aceptar</button>
+        </div>
+    </dialog>
+
+    <dialog id="modal-notificaciones" aria-labelledby="modal-notificaciones-titulo">
+        <h2 id="modal-notificaciones-titulo">🔔 Notificaciones</h2>
+        <ul class="lista-notificaciones" id="lista-notificaciones"></ul>
+        <div class="dialog-actions">
+            <button class="btn-danger-texto" type="button" id="btn-limpiar-notificaciones" hidden>Borrar todas</button>
+            <button class="btn btn-secondary" type="button" data-cerrar-modal>Cerrar</button>
+        </div>
+    </dialog>
+
+    <!-- ==================== 15. MENÚ DE PERFIL (avatar, foto y cerrar sesión) ==================== -->
+    <dialog id="modal-menu-perfil" aria-labelledby="nombre-menu-perfil">
+        <div class="dialog-header">
+            <span class="avatar-header avatar-menu-grande" id="avatar-menu-perfil" aria-hidden="true"></span>
+            <h2 id="nombre-menu-perfil">Hola</h2>
+            <p>Elige un avatar o sube tu propia foto.</p>
+        </div>
+
+        <div class="selector-avatar-animal selector-avatar-grande" id="selector-avatar-menu">
+            <button type="button" class="opcion-avatar-animal" data-emoji="🐶" aria-label="Perro">🐶</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🐱" aria-label="Gato">🐱</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🐰" aria-label="Conejo">🐰</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🦊" aria-label="Zorro">🦊</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🐼" aria-label="Panda">🐼</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🐨" aria-label="Koala">🐨</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🦁" aria-label="León">🦁</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🐸" aria-label="Rana">🐸</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🐵" aria-label="Mono">🐵</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🐧" aria-label="Pingüino">🐧</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🐯" aria-label="Tigre">🐯</button>
+            <button type="button" class="opcion-avatar-animal" data-emoji="🦄" aria-label="Unicornio">🦄</button>
+        </div>
+
+        <div class="opciones-cargar-foto" style="margin-top:4px;">
+            <label class="btn btn-secondary" for="input-foto-perfil-camara" id="btn-camara-imagen-menu">📸 Hacer foto</label>
+            <label class="btn btn-secondary" for="input-foto-perfil" id="btn-cargar-imagen-menu">🖼️ Subir foto</label>
+        </div>
+
+
+        <div class="dialog-actions">
+            <button class="btn-danger-texto" type="button" id="btn-cerrar-sesion-menu">⎋ Cerrar sesión</button>
+            <button class="btn btn-secondary" type="button" id="btn-cerrar-menu-perfil">Cerrar</button>
+        </div>
+    </dialog>
+
+    <!-- inputs de archivo ocultos reutilizados para cambiar la foto de perfil:
+         uno abre la cámara directamente, el otro el selector de archivos normal -->
+    <input type="file" id="input-foto-perfil-camara" accept="image/*" capture="user" class="visually-hidden">
+    <input type="file" id="input-foto-perfil" accept="image/*" class="visually-hidden">
+
+       <!-- ==================== 16. RECORTAR FOTO (cámara o galería) ==================== -->
+    <dialog id="modal-recortar-foto" aria-labelledby="modal-recortar-foto-titulo">
+        <h2 id="modal-recortar-foto-titulo">Recorta tu foto</h2>
+        <p>Arrastra las esquinas para ajustar el recuadro, o muévelo para elegir qué parte de la foto quieres conservar.</p>
+
+        <div class="lienzo-recortar-foto" id="lienzo-recortar-foto">
+            <img id="img-recortar-foto" alt="" draggable="false">
+            <div class="caja-recorte" id="caja-recorte">
+                <span class="asa-recorte asa-tl" data-esquina="tl"></span>
+                <span class="asa-recorte asa-tr" data-esquina="tr"></span>
+                <span class="asa-recorte asa-bl" data-esquina="bl"></span>
+                <span class="asa-recorte asa-br" data-esquina="br"></span>
+            </div>
+        </div>
+
+        <div class="dialog-actions">
+            <button class="btn btn-secondary" type="button" id="btn-cancelar-recorte-foto">Cancelar</button>
+            <button class="btn btn-primary" type="button" id="btn-confirmar-recorte-foto">Recortar y guardar</button>
+        </div>
+    </dialog>
+</div>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-messaging-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.13.0/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script src="script.js?v=37"></script>
+</body>
+</html>
