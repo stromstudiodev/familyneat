@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Neat | Política de privacidad</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:#f2faf7;--ink:#055046;--soft:#3f6b63;--mint:#06bd9a}
+@media (prefers-color-scheme:dark){:root{--bg:#062b26;--ink:#e8faf4;--soft:#a9d4c9}}
+*{box-sizing:border-box;margin:0}
+body{position:relative;min-height:100vh;padding:48px 24px 200px;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:1;max-width:40rem;margin:0 auto}
+.marca{font-size:1.4rem;font-weight:800;margin-bottom:24px}
+h1{font-size:clamp(2rem,7vw,3rem);font-weight:800;line-height:1.1;margin-bottom:16px}
+h2{font-size:1.3rem;font-weight:800;margin:40px 0 12px}
+h3{font-size:1.1rem;font-weight:800;margin:20px 0 8px}
+p,li{font-weight:500;line-height:1.6;color:var(--soft);overflow-wrap:anywhere}
+p{margin-bottom:12px}
+ul{list-style-position:inside;padding:0;margin-bottom:12px}
+li{margin-bottom:8px}
+li::marker{color:var(--mint)}
+a{color:var(--ink);font-weight:800}
+.wave{position:absolute;left:0;bottom:0;width:100%;height:clamp(80px,16vh,170px)}
+</style>
+</head>
+<body>
+<main>
+<p class="marca">Family Neat</p>
+<h1>Política de privacidad</h1>
+<p>Última actualización: 31 de diciembre de 2026</p>
+<p>En Family Neat nos tomamos muy en serio la privacidad de nuestros usuarios, especialmente la de los menores. Aquí explicamos cómo recogemos, usamos, almacenamos y protegemos tus datos personales.</p>
+
+<h2>1. Responsable del tratamiento</h2>
+<p>El responsable es Javier Osorio Sordo, con sede en Camargo. Contacto: <a href="mailto:politicadeprivacidad@stromstudio.dev">politicadeprivacidad@stromstudio.dev</a></p>
+
+<h2>2. Qué datos recogemos y para qué</h2>
+<p>Recogemos solo lo necesario para que puedas gestionar las tareas y recompensas de tu familia.</p>
+<h3>Adultos (padres o tutores)</h3>
+<ul>
+<li>Registro con Google: nombre y email facilitados por Google.</li>
+<li>Registro con email: nombre, email y contraseña (almacenada de forma cifrada).</li>
+</ul>
+<p>Los usamos para iniciar sesión, gestionar la cuenta, administrar la familia y enviar comunicaciones importantes sobre el servicio.</p>
+<h3>Menores (hijos)</h3>
+<ul>
+<li>Nombre, para identificarlos y asignar tareas.</li>
+<li>PIN secreto de 4 dígitos, para acceder a su perfil.</li>
+<li>Código «neat» de familia, para vincularlos a ella.</li>
+</ul>
+<p>Los usamos para el acceso a su perfil, las tareas, las recompensas y los «neats», según las normas de los tutores.</p>
+
+<h2>3. Base legal y consentimiento de los menores</h2>
+<p>Tratamos los datos de los adultos para prestarte el servicio que solicitas. El padre o tutor que crea la familia consiente expresamente el tratamiento de los datos de los menores que añade y declara tener su patria potestad o tutela. Puede retirar ese consentimiento en cualquier momento.</p>
+
+<h2>4. Almacenamiento y seguridad</h2>
+<p>Los datos se almacenan en Firebase (Google). Aplicamos medidas técnicas y organizativas para protegerlos frente a alteraciones, pérdidas o accesos no autorizados.</p>
+
+<h2>5. Terceros</h2>
+<p>No compartimos tus datos con terceros, salvo requerimiento legal o necesidad estricta para el funcionamiento (Google para la autenticación y Firebase para el almacenamiento). Si Google trata datos fuera del Espacio Económico Europeo, lo hace con las garantías que exige el RGPD.</p>
+
+<h2>6. Conservación y eliminación</h2>
+<p>Conservamos tus datos mientras tu cuenta esté activa. Al solicitar su eliminación, la cuenta tarda 30 días en borrarse; si quieres eliminarla antes, escríbenos. Solo conservaremos los datos que la ley nos obligue a guardar. Consulta cómo <a href="eliminar-cuenta.html">eliminar tu cuenta</a>.</p>
+
+<h2>7. Tus derechos</h2>
+<p>Puedes ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad escribiendo a <a href="mailto:politicadeprivacidad@stromstudio.dev">politicadeprivacidad@stromstudio.dev</a>. También puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+
+<h2>8. Cambios</h2>
+<p>Notificaremos cualquier actualización a través de la app o por correo electrónico.</p>
+
+<p style="margin-top:32px"><a href="terminos.html">Términos y condiciones</a> · <a href="./">Volver al inicio</a></p>
+</main>
+<svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true"><path fill="#06bd9a" opacity=".35" d="M0 40C260 -10 480 140 820 110S1260 0 1440 30V160H0Z"/><path fill="#06bd9a" d="M0 90C300 50 520 170 860 140S1280 60 1440 80V160H0Z"/></svg>
+</body>
+</html>
