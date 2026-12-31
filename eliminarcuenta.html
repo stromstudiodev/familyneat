@@ -1,34 +1,59 @@
-<!-- Pega todo este bloque justo antes de </body> en tu página -->
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Family Neat | Eliminar cuenta</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;800&display=swap" rel="stylesheet">
 <style>
-#eliminarcuenta{display:none;position:relative;z-index:1;width:100%;max-width:36rem;margin-bottom:40px}
-#eliminarcuenta:target{display:block}
-body:has(#eliminarcuenta:target) main{display:none}
-#eliminarcuenta picture img{width:min(220px,55vw)}
-#eliminarcuenta h1{font-size:clamp(2.2rem,8vw,3.5rem)}
-#eliminarcuenta h2{font-size:1.3rem;font-weight:800;margin:40px 0 12px}
-#eliminarcuenta ol,#eliminarcuenta ul{text-align:left;padding-left:1.4em;color:var(--soft);font-weight:500;line-height:1.6}
-#eliminarcuenta li{margin-bottom:8px}
-#eliminarcuenta li::marker{color:var(--mint);font-weight:800}
-#eliminarcuenta a{color:var(--ink);font-weight:800}
-#eliminarcuenta .boton{display:inline-block;margin:32px 0;padding:14px 28px;border-radius:999px;background:var(--mint);color:#04241f;text-decoration:none}
-#eliminarcuenta a:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+:root{color-scheme:light dark;--bg:#f2faf7;--ink:#055046;--soft:#3f6b63;--mint:#06bd9a;--sun:#fba435}
+@media (prefers-color-scheme:dark){:root{--bg:#062b26;--ink:#e8faf4;--soft:#a9d4c9}}
+*{box-sizing:border-box;margin:0}
+body{position:relative;min-height:100vh;display:grid;place-items:center;padding:48px 24px 200px;background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:1;width:100%;max-width:36rem}
+.marca{font-size:1.4rem;font-weight:800;color:var(--ink);margin-bottom:24px}
+h1{font-weight:800;line-height:1.05;margin-bottom:16px}
+p{font-size:1.1rem;font-weight:500;line-height:1.6;color:var(--soft);text-wrap:balance}
+.line{display:block;width:180px;height:18px;margin:0 auto 24px;fill:none;stroke:var(--mint);stroke-width:5;stroke-linecap:round}
+.wave{position:absolute;left:0;bottom:0;width:100%;height:clamp(80px,16vh,170px)}
+.star{position:fixed;fill:var(--sun);width:28px}
+.a{top:12%;left:12%}.b{top:24%;right:11%;width:18px;fill:var(--mint)}
+h1{font-size:clamp(2.2rem,8vw,3.5rem)}
+h2{font-size:1.3rem;font-weight:800;margin:40px 0 12px}
+ol,ul{text-align:center;list-style-position:inside;padding:0;color:var(--soft);font-weight:500;line-height:1.6}
+li{margin-bottom:8px}
+li::marker{color:var(--mint);font-weight:800}
+a{color:var(--ink);font-weight:800}
+.boton{display:inline-block;margin:32px 0 16px;padding:14px 28px;border-radius:999px;background:var(--mint);color:#04241f;text-decoration:none}
+a:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
 </style>
-
-<section id="eliminarcuenta" aria-labelledby="titulo-eliminar">
+</head>
+<body>
+<svg class="star a" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0Q14 10 24 12Q14 14 12 24Q10 14 0 12Q10 10 12 0Z"/></svg>
+<svg class="star b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0Q14 10 24 12Q14 14 12 24Q10 14 0 12Q10 10 12 0Z"/></svg>
+<main>
+  <p class="marca">Family Neat</p>
   <h1 id="titulo-eliminar">Eliminar cuenta</h1>
   <svg class="line" viewBox="0 0 180 18" aria-hidden="true"><path d="M5 13Q90 1 175 10"/></svg>
-  <p>Puedes pedir que eliminemos tu cuenta de Family Neat y los datos asociados a ella.</p>
+  <p>Puedes eliminar tu cuenta de Family Neat y sus datos desde la propia app o pedírnoslo por correo.</p>
 
-  <h2>Cómo solicitarlo</h2>
+  <!-- Ajusta estos pasos a los nombres reales de tus menús y botones -->
+  <h2>Desde la app</h2>
   <ol>
-    <li>Escríbenos desde el correo con el que te registraste en Family Neat.</li>
+    <li>Abre Family Neat e inicia sesión.</li>
+    <li>Entra en los ajustes de tu cuenta.</li>
+    <li>Pulsa «Eliminar cuenta» y confirma.</li>
+  </ol>
+
+  <h2>Por correo</h2>
+  <ol>
+    <li>Escríbenos a <a href="mailto:info@stromstudio.dev?subject=Eliminar%20mi%20cuenta">info@stromstudio.dev</a> desde el correo con el que te registraste.</li>
     <li>Usa el asunto «Eliminar mi cuenta».</li>
     <li>Confirma la solicitud cuando te respondamos.</li>
   </ol>
 
-  <!-- Cambia soporte@tudominio.com por tu correo real -->
-  <a class="boton" href="mailto:soporte@tudominio.com?subject=Eliminar%20mi%20cuenta">Solicitar por correo</a>
-  <p>Si el botón no abre tu correo, escribe a soporte@tudominio.com.</p>
+  <a class="boton" href="mailto:info@stromstudio.dev?subject=Eliminar%20mi%20cuenta">Solicitar por correo</a>
+  <p>Si el botón no abre tu correo, escribe a info@stromstudio.dev.</p>
 
   <!-- Revisa que estas listas y el plazo coincidan con lo que hace tu app -->
   <h2>Qué se elimina</h2>
@@ -38,13 +63,13 @@ body:has(#eliminarcuenta:target) main{display:none}
   </ul>
 
   <h2>Plazo y datos conservados</h2>
-  <p>Eliminaremos tus datos en un máximo de 30 días. Solo conservaremos los que la ley nos obligue a guardar, y durante el tiempo que exija.</p>
+  <p>Tu cuenta tarda 30 días en borrarse. Si quieres eliminarla antes, envíanos un correo a <a href="mailto:info@stromstudio.dev?subject=Eliminar%20mi%20cuenta%20antes">info@stromstudio.dev</a>. Solo conservaremos los datos que la ley nos obligue a guardar, y durante el tiempo que exija.</p>
 
-  <p style="margin-top:32px"><a href="#">Volver al inicio</a></p>
-</section>
-
-<script>
-// Reutiliza el logo de la portada
-const logo = document.querySelector('main picture');
-if (logo) document.getElementById('eliminarcuenta').prepend(logo.cloneNode(true));
-</script>
+  <p style="margin-top:32px"><a href="./">Volver al inicio</a></p>
+</main>
+<svg class="wave" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#06bd9a" opacity=".35" d="M0 40C260 -10 480 140 820 110S1260 0 1440 30V160H0Z"/>
+<path fill="#06bd9a" d="M0 90C300 50 520 170 860 140S1280 60 1440 80V160H0Z"/>
+</svg>
+</body>
+</html>
